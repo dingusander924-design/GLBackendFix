@@ -1,4 +1,4 @@
-name: Build GLBackendFix
+name: Build GLBackendFix and Litematica compatibility
 
 on:
   push:
@@ -37,15 +37,50 @@ jobs:
           path: mixin-analysis.txt
           if-no-files-found: error
 
-      - name: Build mod
+      - name: Build GLBackendFix
         run: gradle --no-daemon clean build
 
-      - name: Verify built JAR structure and Mixin annotation
+      - name: Verify GLBackendFix JAR structure and Mixin annotation
         run: python3 .github/scripts/verify_jar.py
 
-      - name: Upload JAR
+      - name: Upload GLBackendFix JAR
         uses: actions/upload-artifact@v4
         with:
           name: GLBackendFix-2.0.0
           path: build/libs/GLBackendFix-2.0.0.jar
+          if-no-files-found: error
+
+      - name: Fetch OptiFabric Reforged 26.x source
+        run: git clone --depth 1 --branch 26.x https://github.com/Kynarain/OptiFabric-Reforged.git optifabric-source
+
+      - name: Apply Litematica LevelExtractor local-layout fix
+        run: python3 .github/scripts/patch_optifabric_litematica.py optifabric-source
+
+      - name: Build patched OptiFabric Reforged
+        working-directory: optifabric-source
+        run: ./gradlew --no-daemon clean build
+
+      - name: Verify patched OptiFabric artifact
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          jar = Path("optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar")
+          if not jar.is_file():
+              raise SystemExit(f"Missing expected artifact: {jar}")
+          with zipfile.ZipFile(jar) as z:
+              meta = z.read("fabric.mod.json").decode("utf-8")
+              fixer = z.read("kynarain/cn/optifabric/patcher/fixes/OptifineFixer.class")
+              if '"version": "2.3.4+mc26.3"' not in meta:
+                  raise SystemExit("OptiFabric version metadata mismatch")
+              if b"LevelExtractor" not in fixer or b"extract" not in fixer:
+                  raise SystemExit("LevelExtractor.extract compatibility fixer missing")
+          print(f"Verified {jar} ({jar.stat().st_size} bytes)")
+          PY
+
+      - name: Upload patched OptiFabric
+        uses: actions/upload-artifact@v4
+        with:
+          name: OptiFabric-Reforged-2.3.4-Litematica-Fix
+          path: optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar
           if-no-files-found: error
