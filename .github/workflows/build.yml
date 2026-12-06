@@ -27,6 +27,15 @@ jobs:
         with:
           gradle-version: '9.8.0'
 
+      - name: Analyze uploaded Wurst JARs
+        run: python3 .github/scripts/analyze_wurst_jars.py
+
+      - name: Upload Wurst analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wurst-JAR-Analysis
+          path: wurst-analysis.txt
+
       - name: Build mod
         run: gradle --no-daemon clean build
 
