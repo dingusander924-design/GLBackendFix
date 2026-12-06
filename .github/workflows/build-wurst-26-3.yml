@@ -4,7 +4,6 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'Wurst-Client-v7_57-MC1_21_11-OptiFine.jar'
       - 'Wurst-Client-v7.57-MC26.3.jar'
       - '.github/scripts/build_wurst_26_3.py'
       - '.github/workflows/build-wurst-26-3.yml'
@@ -19,7 +18,7 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Build patched Wurst JAR
+      - name: Build standalone MC 26.3 Wurst compatibility candidate
         run: python3 .github/scripts/build_wurst_26_3.py
       - name: Upload modified Wurst JAR
         uses: actions/upload-artifact@v4
