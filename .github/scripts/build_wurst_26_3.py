@@ -38,6 +38,8 @@ with zipfile.ZipFile(SOURCE) as src, zipfile.ZipFile(TARGET) as target:
         f"net.wurstclient.mixin.{name}" for name in target_config.get("client", [])
     ]:
         fail("Target 26.3 config does not contain the Sodium X-ray BlockRenderer mixin")
+    if LEVEL_EXTRACTOR_MIXIN not in target_config.get("client", []):
+        fail("Target 26.3 config does not contain the expected LevelExtractor mixin")
     if source_config.get("plugin") != "net.wurstclient.WurstMixinPlugin":
         fail("Reference plugin entry does not match expected Claude patch")
     # Keep every 26.3-specific config entry except the RemoteView mixin targeting
@@ -72,6 +74,8 @@ with zipfile.ZipFile(OUTPUT) as result:
         fail("Output mixin plugin setting is incorrect")
     if XRAY_MIXIN not in [f"net.wurstclient.mixin.{n}" for n in cfg.get("client", [])]:
         fail("Output no longer contains the 26.3 Sodium X-ray mixin")
+    if LEVEL_EXTRACTOR_MIXIN in cfg.get("client", []):
+        fail("Output still contains the conflicting LevelExtractor mixin")
     if "net/wurstclient/hacks/XRayHack.class" not in names:
         fail("Output is missing the original 26.3 X-ray hack class")
 
