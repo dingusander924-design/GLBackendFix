@@ -1,0 +1,58 @@
+name: Diagnose Litematica and MaLiLib OptiFine compatibility
+
+on:
+  push:
+    paths:
+      - ".github/workflows/diagnose-litematica-malilib.yml"
+      - "litematica-fabric-26.3-0.29.1.jar"
+      - "malilib-fabric-26.3-0.30.2.jar"
+      - "Optifine.classes.gz"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-mods:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect mappings and mod mixins
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== OPTIFINE MAPPINGS ==="
+          ls -lh Optifine.classes.gz
+          file Optifine.classes.gz
+          gzip -t Optifine.classes.gz
+          echo "Mapping header:"
+          gzip -cd Optifine.classes.gz | head -c 1200 || true
+          echo
+          for JAR in litematica-fabric-26.3-0.29.1.jar malilib-fabric-26.3-0.30.2.jar; do
+            echo
+            echo "=== $JAR ==="
+            test -s "$JAR"
+            sha256sum "$JAR"
+            echo "--- Fabric metadata / mixin config names ---"
+            unzip -p "$JAR" fabric.mod.json | tee "/tmp/$(basename "$JAR").fabric.json" || true
+            echo
+            echo "--- Mixin configs ---"
+            unzip -Z1 "$JAR" | grep -Ei 'mixin.*\.json$|\.mixins\.json$' || true
+            mkdir -p "/tmp/$(basename "$JAR").extract"
+            unzip -oq "$JAR" -d "/tmp/$(basename "$JAR").extract"
+            echo "--- Config references to LevelExtractor / render extraction ---"
+            grep -R -n -a -E 'LevelExtractor|renderer/extract|renderer\.extract' "/tmp/$(basename "$JAR").extract" --include='*.json' || true
+            echo "--- Class bytecode references to LevelExtractor ---"
+            grep -R -l -a -E 'LevelExtractor|renderer/extract|renderer\.extract' "/tmp/$(basename "$JAR").extract" --include='*.class' | sed "s#^/tmp/$(basename "$JAR").extract/##" || true
+            echo "--- Mixin annotations and target class strings (javap) ---"
+            find "/tmp/$(basename "$JAR").extract" -name '*Mixin.class' -o -name '*Mixin*.class' | while read -r C; do
+              REL="${C#"/tmp/$(basename "$JAR").extract/}"
+              CLASS="${REL%.class}"
+              CLASS="${CLASS//\//.}"
+              javap -classpath "$JAR" -p -v "$CLASS" 2>/dev/null | grep -B 4 -A 8 -E 'LevelExtractor|Mixin\(.*targets|targets=' && echo "CLASS=$CLASS" || true
+            done
+          done
+          echo
+          echo "=== WURST TARGET CROSS-CHECK ==="
+          unzip -Z1 Wurst-Client-v7.57-MC26.3.jar | grep -Ei 'mixin.*\.json$' || true
+          unzip -p Wurst-Client-v7.57-MC26.3.jar wurst.mixins.json 2>/dev/null || true
