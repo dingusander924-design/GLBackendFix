@@ -1,4 +1,4 @@
-name: Diagnose Litematica and MaLiLib OptiFine compatibility
+name: Build Litematica OptiFine compatibility candidate
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  inspect-mods:
+  inspect-and-patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,45 +21,72 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-      - name: Inspect mappings and mod mixins
+      - name: Inspect and create minimal Litematica compatibility candidate
         shell: bash
         run: |
           set -euo pipefail
           echo "=== OPTIFINE MAPPINGS ==="
           ls -lh Optifine.classes.gz
-          file Optifine.classes.gz
           gzip -t Optifine.classes.gz
           python3 - <<'PY'
           import gzip
           with gzip.open("Optifine.classes.gz","rb") as f:
-              data=f.read(256)
-          print("Decompressed bytes:", len(data))
-          print("First 64 bytes:", data[:64].hex())
-          print("Looks like class/mapping binary; not assuming it is text.")
+              data=f.read(64)
+          print("Valid gzip; first decompressed bytes:", data.hex())
           PY
-          for JAR in litematica-fabric-26.3-0.29.1.jar malilib-fabric-26.3-0.30.2.jar; do
-            echo
-            echo "=== $JAR ==="
-            test -s "$JAR"
-            sha256sum "$JAR"
-            echo "--- Fabric metadata ---"
-            unzip -p "$JAR" fabric.mod.json || true
-            echo
-            echo "--- Mixin config names ---"
-            unzip -Z1 "$JAR" | grep -Ei 'mixin.*\.json$|\.mixins\.json$' || true
-            DIR="/tmp/mod_extract"
-            rm -rf "$DIR"
-            mkdir -p "$DIR"
-            unzip -oq "$JAR" -d "$DIR"
-            echo "--- Mixin config contents ---"
-            find "$DIR" -type f -name '*.json' -print -exec sh -c 'echo "--- $1"; cat "$1"' _ {} \;
-            echo "--- Classes containing LevelExtractor / renderer extraction references ---"
-            grep -R -l -a -E 'LevelExtractor|renderer/extract|renderer\.extract' "$DIR" --include='*.class' | while IFS= read -r C; do
-              REL="$(printf '%s' "$C" | sed "s#^$DIR/##; s#\.class$##; s#/#.#g")"
-              echo "CLASS=$REL"
-              javap -classpath "$JAR" -p -v "$REL" 2>/dev/null | grep -B 3 -A 8 -E 'LevelExtractor|Mixin\(' || true
-            done
-          done
-          echo
-          echo "=== WURST CONFIG ==="
-          unzip -p Wurst-Client-v7.57-MC26.3.jar wurst.mixins.json || true
+          echo "=== MOD MIXIN CONFIGS ==="
+          python3 - <<'PY'
+          import zipfile, json, hashlib
+          for jar in ["litematica-fabric-26.3-0.29.1.jar","malilib-fabric-26.3-0.30.2.jar"]:
+              print("\n###", jar)
+              with open(jar,"rb") as f: print("SHA256:",hashlib.sha256(f.read()).hexdigest())
+              with zipfile.ZipFile(jar) as z:
+                  meta=json.loads(z.read("fabric.mod.json"))
+                  print("id/version:",meta.get("id"),meta.get("version"))
+                  print("mixin configs:",meta.get("mixins"))
+                  for name in z.namelist():
+                      if name.endswith(".json") and "mixin" in name.lower():
+                          try: cfg=json.loads(z.read(name))
+                          except Exception: continue
+                          for section in ("mixins","client","server"):
+                              for entry in cfg.get(section,[]) or []:
+                                  if "LevelExtractor" in str(entry):
+                                      print("LEVEL EXTRACTOR TARGET:",name,section,entry)
+          PY
+          echo "=== PATCH: DISABLE ONLY LITEMATICA'S LEVEL EXTRACTOR MIXIN ==="
+          python3 - <<'PY'
+          import zipfile, json, os, hashlib
+          src="litematica-fabric-26.3-0.29.1.jar"
+          dst="litematica-fabric-26.3-0.29.1-OptiFine-candidate.jar"
+          target="render.MixinLevelExtractor"
+          changed=False
+          with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst,"w",zipfile.ZIP_DEFLATED) as zout:
+              for item in zin.infolist():
+                  data=zin.read(item.filename)
+                  if item.filename=="mixins.litematica.json":
+                      cfg=json.loads(data)
+                      for section in ("mixins","client","server"):
+                          entries=cfg.get(section,[]) or []
+                          if target in entries:
+                              cfg[section]=[x for x in entries if x != target]
+                              changed=True
+                      data=(json.dumps(cfg,indent=2)+"\n").encode()
+                  zout.writestr(item,data)
+          if not changed:
+              raise SystemExit("Expected render.MixinLevelExtractor was not found; refusing to create candidate.")
+          with zipfile.ZipFile(dst) as z:
+              bad=z.testzip()
+              if bad: raise SystemExit("Corrupt output entry: "+bad)
+              cfg=json.loads(z.read("mixins.litematica.json"))
+              assert target not in sum([cfg.get(k,[]) or [] for k in ("mixins","client","server")],[])
+          print("Created:",dst,"bytes:",os.path.getsize(dst))
+          with open(dst,"rb") as f: print("SHA256:",hashlib.sha256(f.read()).hexdigest())
+          print("Only the one Litematica mixin config entry was removed. No MaLiLib or Wurst files changed.")
+          PY
+          echo "=== PRESERVE ORIGINAL FILES ==="
+          sha256sum litematica-fabric-26.3-0.29.1.jar malilib-fabric-26.3-0.30.2.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Litematica-OptiFine-Compatibility-Candidate
+          path: litematica-fabric-26.3-0.29.1-OptiFine-candidate.jar
+          if-no-files-found: error
