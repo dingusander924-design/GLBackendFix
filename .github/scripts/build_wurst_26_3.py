@@ -17,6 +17,7 @@ CONFIG = "wurst.mixins.json"
 PLUGIN = "net/wurstclient/WurstMixinPlugin.class"
 HELPER = "net/wurstclient/util/BBEModCompat.class"
 XRAY_MIXIN = "net.wurstclient.mixin.xray.sodium.BlockRendererMixin"
+LEVEL_EXTRACTOR_MIXIN = "remoteview.LevelExtractorMixin"
 
 def fail(message):
     raise SystemExit("ERROR: " + message)
@@ -39,7 +40,9 @@ with zipfile.ZipFile(SOURCE) as src, zipfile.ZipFile(TARGET) as target:
         fail("Target 26.3 config does not contain the Sodium X-ray BlockRenderer mixin")
     if source_config.get("plugin") != "net.wurstclient.WurstMixinPlugin":
         fail("Reference plugin entry does not match expected Claude patch")
-    # Keep every 26.3-specific config entry, adding only Claude's plugin hook.
+    # Keep every 26.3-specific config entry except the RemoteView mixin targeting
+    # OptiFine-patched LevelExtractor. Preserve all X-ray and unrelated Wurst mixins.
+    target_config["client"] = [name for name in target_config["client"] if name != LEVEL_EXTRACTOR_MIXIN]
     target_config["plugin"] = source_config["plugin"]
     config_bytes = (json.dumps(target_config, indent=2, ensure_ascii=False) + "\n").encode()
     additions = {PLUGIN: src.read(PLUGIN), HELPER: src.read(HELPER)}
@@ -74,4 +77,4 @@ with zipfile.ZipFile(OUTPUT) as result:
 
 print(f"Created: {OUTPUT}")
 print(f"Size: {OUTPUT.stat().st_size} bytes")
-print("Verified: ZIP integrity, Claude plugin + BBE helper, 26.3 X-ray hack, and Sodium X-ray mixin retained.")
+print("Verified: ZIP integrity, compatibility plugin + helper, all other 26.3 mixins retained, and X-ray mixins preserved. Only remoteview.LevelExtractorMixin is omitted for the OptiFine compatibility check.")
