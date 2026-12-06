@@ -60,7 +60,7 @@ jobs:
 
       - name: Build patched OptiFabric Reforged
         working-directory: optifabric-source
-        run: ./gradlew --no-daemon clean build
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build
 
       - name: Verify patched OptiFabric artifact
         run: |
