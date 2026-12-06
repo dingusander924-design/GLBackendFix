@@ -69,7 +69,7 @@ with zipfile.ZipFile(OUTPUT) as result:
         fail("Output mixin plugin setting is incorrect")
     if XRAY_MIXIN not in [f"net.wurstclient.mixin.{n}" for n in cfg.get("client", [])]:
         fail("Output no longer contains the 26.3 Sodium X-ray mixin")
-    if "net/wurstclient/hack/hacks/XRayHack.class" not in names:
+    if "net/wurstclient/hacks/XRayHack.class" not in names:
         fail("Output is missing the original 26.3 X-ray hack class")
 
 print(f"Created: {OUTPUT}")
