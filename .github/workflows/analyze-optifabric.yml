@@ -1,0 +1,36 @@
+name: OptiFine OptiFabric Compatibility Analysis
+
+on:
+  push:
+    paths:
+      - "preview_OptiFine_26.3_HD_U_K3_pre3.jar"
+      - "OptiFabric-Reforged-2.3.1-mc26.3.jar"
+      - "latest.log"
+      - ".github/scripts/analyze_optifabric.py"
+      - ".github/workflows/analyze-optifabric.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inspect exact OptiFine and OptiFabric JARs
+        run: python .github/scripts/analyze_optifabric.py
+
+      - name: Upload compatibility analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: OptiFine-OptiFabric-Compatibility-Analysis
+          path: optifabric-compatibility-report.txt
+          if-no-files-found: error
