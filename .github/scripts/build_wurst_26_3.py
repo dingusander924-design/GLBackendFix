@@ -33,7 +33,7 @@ with zipfile.ZipFile(SOURCE) as src, zipfile.ZipFile(TARGET) as target:
         fail(f"Target JAR is missing {CONFIG}")
     target_config = json.loads(target.read(CONFIG))
     source_config = json.loads(src.read(CONFIG))
-    if X_RAY_MIXIN not in [
+    if XRAY_MIXIN not in [
         f"net.wurstclient.mixin.{name}" for name in target_config.get("client", [])
     ]:
         fail("Target 26.3 config does not contain the Sodium X-ray BlockRenderer mixin")
@@ -67,7 +67,7 @@ with zipfile.ZipFile(OUTPUT) as result:
     cfg = json.loads(result.read(CONFIG))
     if cfg.get("plugin") != "net.wurstclient.WurstMixinPlugin":
         fail("Output mixin plugin setting is incorrect")
-    if X_RAY_MIXIN not in [f"net.wurstclient.mixin.{n}" for n in cfg.get("client", [])]:
+    if XRAY_MIXIN not in [f"net.wurstclient.mixin.{n}" for n in cfg.get("client", [])]:
         fail("Output no longer contains the 26.3 Sodium X-ray mixin")
     if "net/wurstclient/hack/hacks/XRayHack.class" not in names:
         fail("Output is missing the original 26.3 X-ray hack class")
