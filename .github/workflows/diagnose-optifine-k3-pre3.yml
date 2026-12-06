@@ -1,6 +1,9 @@
 name: Diagnose OptiFine K3 pre3 detection
 
 on:
+  push:
+    paths:
+      - ".github/workflows/diagnose-optifine-k3-pre3.yml"
   workflow_dispatch:
 
 permissions:
