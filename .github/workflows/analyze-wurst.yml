@@ -1,0 +1,26 @@
+name: Analyze Wurst JARs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect both uploaded JARs
+        run: python3 .github/scripts/analyze_wurst_jars.py
+      - name: Upload analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wurst-JAR-Analysis
+          path: wurst-analysis.txt
