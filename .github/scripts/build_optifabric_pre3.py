@@ -19,7 +19,7 @@ support.write_text(text.replace(old, new), encoding="utf-8")
 
 props = root / "gradle.properties"
 ptext = props.read_text(encoding="utf-8")
-ptext, count = re.subn(r"(?m)^mod_version_base=2\.3\.1$", "mod_version_base=2.3.2", ptext)
+ptext, count = re.subn(r"(?m)^mod_version_base=2\.3\.1$", "mod_version_base=2.3.3", ptext)
 if count != 1:
     raise SystemExit("Could not bump exactly one mod_version_base 2.3.1 row.")
 props.write_text(ptext, encoding="utf-8")
