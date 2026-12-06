@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/build-optifabric-pre3.yml"
       - ".github/scripts/build_optifabric_pre3.py"
+      - ".github/workflows/diagnose-optifine-k3-pre3.yml"
       - "preview_OptiFine_26.3_HD_U_K3_pre3.jar"
   workflow_dispatch:
 
@@ -37,12 +38,12 @@ jobs:
           python - <<'PY'
           import json, zipfile
           from pathlib import Path
-          jars=list(Path("upstream-optifabric/build/libs").glob("OptiFabric-Reforged-2.3.2+mc26.3.jar"))
+          jars=list(Path("upstream-optifabric/build/libs").glob("OptiFabric-Reforged-2.3.3+mc26.3.jar"))
           assert len(jars)==1, f"Expected exactly one output jar, found {jars}"
           with zipfile.ZipFile(jars[0]) as z:
               meta=json.loads(z.read("fabric.mod.json"))
               assert meta["id"]=="optifabric_reforged", meta
-              assert meta["version"]=="2.3.2+mc26.3", meta
+              assert meta["version"]=="2.3.3+mc26.3", meta
               assert "optifabric.mixins.json" in z.namelist()
               assert "kynarain/cn/optifabric/patcher/fixes/OptifineFixer.class" in z.namelist()
               assert "net/optifine/Config.class" not in z.namelist(), "OptiFine must not be bundled"
@@ -53,6 +54,6 @@ jobs:
       - name: Upload installable mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: OptiFabric-Reforged-2.3.2-mc26.3-K3-pre3
-          path: upstream-optifabric/build/libs/OptiFabric-Reforged-2.3.2+mc26.3.jar
+          name: OptiFabric-Reforged-2.3.3-mc26.3-K3-pre3
+          path: upstream-optifabric/build/libs/OptiFabric-Reforged-2.3.3+mc26.3.jar
           if-no-files-found: error
