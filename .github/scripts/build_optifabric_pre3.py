@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Kynarain's 26.x OptiFabric source as a pre3-targeted 2.3.2 artifact."""
+"""Build Kynarain's 26.x OptiFabric source as a pre3-targeted diagnostic 2.3.3 artifact."""
 from pathlib import Path
 import re, subprocess, sys
 
@@ -26,10 +26,10 @@ props.write_text(ptext, encoding="utf-8")
 
 notes = root / "PRE3_BUILD_NOTES.txt"
 notes.write_text(
-    "OptiFabric Reforged 2.3.2+mc26.3 - K3 pre3-targeted build\n"
+    "OptiFabric Reforged 2.3.3+mc26.3 - K3 pre3 diagnostic build\n"
     "Based on upstream Kynarain/OptiFabric-Reforged branch 26.x.\n"
     "Changes: support-table recommendation updated from K3 pre2 to K3 pre3; "
-    "mod version bumped to 2.3.2.\n"
+    "mod version bumped to 2.3.3.\n"
     "The existing 26.3 bytecode patcher and LevelExtractor fixes are retained unchanged.\n"
     "CI compile/archive checks do not prove the mod launches in Zalith on Android. "
     "A real launch with the target mod set is still required.\n",
@@ -37,7 +37,7 @@ notes.write_text(
 )
 subprocess.run(["chmod", "+x", "gradlew"], cwd=root, check=True)
 subprocess.run(["./gradlew", "clean", "build", "--no-daemon", "--console=plain"], cwd=root, check=True)
-jar = root / "build/libs/OptiFabric-Reforged-2.3.2+mc26.3.jar"
+jar = root / "build/libs/OptiFabric-Reforged-2.3.3+mc26.3.jar"
 if not jar.exists() or jar.stat().st_size < 50000:
     raise SystemExit(f"Expected a real mod JAR, got: {jar}")
 print(f"Built {jar} ({jar.stat().st_size} bytes)")
