@@ -1,0 +1,41 @@
+name: Diagnose OptiFine K3 pre3 detection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-optifine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Inspect the exact OptiFine JAR used by this project
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="preview_OptiFine_26.3_HD_U_K3_pre3.jar"
+          test -s "$JAR"
+          echo "=== FILE ==="
+          ls -lh "$JAR"
+          sha256sum "$JAR"
+          echo "=== CONFIG CLASS PATHS ==="
+          jar tf "$JAR" | grep -E '(^|/)net/optifine/Config\\.class$' || true
+          echo "=== CONFIG CONSTANTS ==="
+          for CLASS in net.optifine.Config notch.net.optifine.Config; do
+            echo "--- $CLASS ---"
+            javap -classpath "$JAR" -p -constants "$CLASS" 2>&1 | grep -E 'VERSION|MC_VERSION|class not found|Error:' || true
+          done
+          echo "=== MANIFEST ==="
+          unzip -p "$JAR" META-INF/MANIFEST.MF | head -80 || true
+          echo "=== OPTIFABRIC DETECTION SOURCE ASSUMPTIONS ==="
+          echo "OptiFabric searches mods/*.jar, then reads net/optifine/Config.class or notch/net/optifine/Config.class."
