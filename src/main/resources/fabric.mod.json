@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "glbackendfix",
+  "version": "${version}",
+  "name": "GL Backend Fix",
+  "description": "Corrects OpenGL function address resolution for the Minecraft OpenGL backend on supported client setups.",
+  "authors": ["GLBackendFix contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "glbackendfix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
