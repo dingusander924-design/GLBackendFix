@@ -28,9 +28,11 @@ jobs:
           gradle-version: '9.8.0'
 
       - name: Analyze LevelExtractor mixins in all mod JARs
+        if: github.event_name == 'workflow_dispatch'
         run: python3 .github/scripts/analyze_wurst_jars.py
 
       - name: Upload mixin analysis report
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: LevelExtractor-Mixin-Analysis
