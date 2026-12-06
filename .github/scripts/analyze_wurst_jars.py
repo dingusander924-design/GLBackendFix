@@ -21,7 +21,7 @@ for jar in JARS:
             except Exception as e:
                 out.append(f"Could not parse: {e}")
         # Decompile bytecode signatures for Xray-named classes and mixin classes named in configs.
-        targets = set(n[:-6].replace("/", ".") for n in names if n.endswith(".class") and "xray" in n.lower())
+        targets = set(n[:-6].replace("/", ".") for n in names if n.endswith(".class") and ("xray" in n.lower() or "WurstMixinPlugin" in n))
         for cfg in configs:
             try:
                 data = json.loads(z.read(cfg))
