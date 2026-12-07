@@ -21,7 +21,7 @@ malilib_src=root/"malilib-source/src/main/java/fi/dy/masa/malilib/mixin/render/M
 litematica_src=root/"litematica-source/src/main/java/fi/dy/masa/litematica/mixin/render/MixinLevelRenderer.java"
 if not malilib_src.is_file() or not litematica_src.is_file():
     raise SystemExit("Expected 26.3 source files were not found")
-replace_exact(malilib_src,'@Local(name = "profiler")','@Local(ordinal = 0)',1)
+replace_exact(malilib_src,'@Local(name = "profiler")','@Local(ordinal = 0)',2)
 replace_exact(malilib_src,'@Local(name = "frame")','@Local(ordinal = 0)',1)
 replace_exact(malilib_src,'@Local(name = "featureFrame")','@Local(ordinal = 0)',1)
 replace_exact(litematica_src,'@Local(name = "terrainMatrix")','@Local(ordinal = 0)',1)
