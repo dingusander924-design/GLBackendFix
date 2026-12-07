@@ -106,6 +106,61 @@ for name in ("litematica-fabric-26.3-0.29.2-ordinal.jar","malilib-fabric-26.3-0.
 check("matched dependency pair","Litematica 0.29.2 + MaLiLib 0.30.3 built from the same 26.3 branch")
 check("OptiFine preservation","original K3 pre2 copied unchanged")
 check("OptiFabric preservation","2.3.4 LevelExtractor local-layout patch included")
+# Add the support mods that were previously expected to remain in the user's profile.
+# Lithium is resolved to the newest stable Fabric release for Minecraft 26.3.
+import urllib.request, urllib.parse
+
+def fetch_bytes(url):
+    req=urllib.request.Request(url, headers={"User-Agent":"GLBackendFix-ModpackBuilder/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        return response.read()
+
+def fetch_modrinth_version(version_id, dest_name, expected_mod_id):
+    info=json.loads(fetch_bytes("https://api.modrinth.com/v2/version/"+version_id))
+    files=[item for item in info.get("files",[]) if item.get("primary")] or info.get("files",[])
+    if not files: raise SystemExit(f"No downloadable file for {dest_name}")
+    target=mods/dest_name
+    target.write_bytes(fetch_bytes(files[0]["url"]))
+    with zipfile.ZipFile(target) as z:
+        if z.testzip() or "fabric.mod.json" not in z.namelist():
+            raise SystemExit(f"Invalid dependency JAR: {dest_name}")
+        meta=json.loads(z.read("fabric.mod.json"))
+        if meta.get("id") != expected_mod_id:
+            raise SystemExit(f"Wrong mod ID in {dest_name}: {meta.get('id')}")
+    check("runtime dependency",f"{dest_name} ({target.stat().st_size} bytes), id={expected_mod_id}")
+
+fetch_modrinth_version("MkVuWdxf","fabric-api-0.168.0+26.3.jar","fabric-api")
+fetch_modrinth_version("d5ddUdiB","ferritecore-9.0.0-fabric.jar","ferritecore")
+
+lithium_url=("https://api.modrinth.com/v2/project/gvQqBUqZ/version?"
+             + urllib.parse.urlencode({"game_versions":json.dumps(["26.3"]),
+                                       "loaders":json.dumps(["fabric"])}))
+lithium_versions=json.loads(fetch_bytes(lithium_url))
+lithium_release=next((v for v in lithium_versions if v.get("version_type")=="release"),None)
+if not lithium_release: raise SystemExit("No stable Lithium release for Fabric 26.3")
+lithium_files=[x for x in lithium_release.get("files",[]) if x.get("primary")] or lithium_release.get("files",[])
+if not lithium_files: raise SystemExit("Lithium release has no downloadable file")
+lithium_name=lithium_files[0]["filename"]
+lithium_target=mods/lithium_name
+lithium_target.write_bytes(fetch_bytes(lithium_files[0]["url"]))
+with zipfile.ZipFile(lithium_target) as z:
+    if z.testzip() or "fabric.mod.json" not in z.namelist():
+        raise SystemExit("Lithium archive or metadata check failed")
+    if json.loads(z.read("fabric.mod.json")).get("id")!="lithium":
+        raise SystemExit("Downloaded Lithium has unexpected mod ID")
+check("runtime dependency",f"{lithium_name} ({lithium_target.stat().st_size} bytes), id=lithium")
+
+conditional_target=mods/"conditional-mixin-fabric-0.6.4.jar"
+conditional_url=("https://maven.fallenbreath.me/releases/me/fallenbreath/"
+                 "conditional-mixin-fabric/0.6.4/conditional-mixin-fabric-0.6.4.jar")
+conditional_target.write_bytes(fetch_bytes(conditional_url))
+with zipfile.ZipFile(conditional_target) as z:
+    if z.testzip() or "fabric.mod.json" not in z.namelist():
+        raise SystemExit("ConditionalMixin archive or metadata check failed")
+    if json.loads(z.read("fabric.mod.json")).get("id")!="conditional-mixin":
+        raise SystemExit("Downloaded ConditionalMixin has unexpected mod ID")
+check("runtime dependency",f"{conditional_target.name} ({conditional_target.stat().st_size} bytes), id=conditional-mixin")
+
 manifest=[]
 for p in sorted(mods.glob("*.jar")):
     manifest.append(f"{p.name} | {p.stat().st_size} bytes | SHA-256 {hashlib.sha256(p.read_bytes()).hexdigest()}")
@@ -149,6 +204,7 @@ patched replacements. Keep OptiFine K3 pre2 only; do not add pre3.
 
 This candidate changes five LevelRenderer local-capture annotations in the two source-built mods,
 and disables only the 26.3-only Wurst SectionCompiler X-ray mixin declaration. OptiFine is unchanged.
+Fabric API, FerriteCore, Lithium, and ConditionalMixin are bundled alongside the six primary mods.
 
 For the first test, enable JVM args:
 -Dmixin.debug.verbose=true
