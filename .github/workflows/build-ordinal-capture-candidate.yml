@@ -5,6 +5,8 @@ on:
     branches: [ main ]
     paths:
       - '.github/scripts/build_ordinal_capture_candidate.py'
+      - '.github/scripts/build_wurst_26_3.py'
+      - '.github/workflows/build-wurst-26-3.yml'
       - '.github/workflows/build-ordinal-capture-candidate.yml'
   workflow_dispatch:
 
@@ -20,8 +22,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Build GLBackendFix
-        run: gradle --no-daemon clean build
+      - name: Build selective Wurst X-ray compatibility JAR
+        run: python3 .github/scripts/build_wurst_26_3.py
       - name: Fetch source branches and OptiFabric
         run: |
           git clone --depth 1 --branch 26.3 https://github.com/sakura-ryoko/malilib.git malilib-source
