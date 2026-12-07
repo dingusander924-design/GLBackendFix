@@ -1,9 +1,9 @@
-name: Diagnose OptiFine K3 pre3 detection
+name: Diagnose OptiFine K3 pre2 detection
 
 on:
   push:
     paths:
-      - ".github/workflows/diagnose-optifine-k3-pre3.yml"
+      - ".github/workflows/diagnose-optifine-k3-pre2.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          JAR="preview_OptiFine_26.3_HD_U_K3_pre3.jar"
+          JAR="preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar"
           test -s "$JAR"
           echo "=== FILE ==="
           ls -lh "$JAR"
