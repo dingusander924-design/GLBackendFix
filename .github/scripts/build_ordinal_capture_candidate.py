@@ -55,7 +55,7 @@ def inspect(jar, cls, count):
         if not entry: raise SystemExit(f"Compiled class missing: {cls}")
         data=z.read(entry)
         import subprocess
-        p=subprocess.run(["javap","-classpath",str(jar),"-p","-v",cls],capture_output=True,text=True)
+        fqcn=entry[:-6].replace("/","\\.")\np=subprocess.run(["javap","-classpath",str(jar),"-p","-v",fqcn],capture_output=True,text=True)
         if p.returncode != 0:
             raise SystemExit(f"javap failed for {cls}: {p.stderr}")
         found=len(re.findall(r"ordinal\s*=\s*\[?0\]?",p.stdout))
