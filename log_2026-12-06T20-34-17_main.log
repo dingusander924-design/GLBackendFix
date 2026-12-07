@@ -1,0 +1,34 @@
+================ ZalithLauncher Log ================
+▷ Device: nevada_g_sys moto g play - 2026
+▷ Arch: arm64
+▷ Android Version: 16
+▷ Launcher Version: 2.9.2, build: arm64
+====================================================
+[20:34:17.557] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+[20:34:17.569] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+[20:34:17.569] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+[20:34:17.569] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+[20:34:17.569] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+[20:34:17.570] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+[20:34:17.570] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+[20:34:17.570] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+[20:34:17.813] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+[20:34:17.814] [Renderers/INFO] Renderer loaded: ANGLE(1.17+) (opengles3_desktopgl_angle_vulkan - com.mio.plugin.renderer.angle)
+[20:34:17.814] [Renderers/INFO] Renderer loaded: Holy-GL4ES(Legacy/旧版) (opengles2 - com.mio.plugin.renderer.gl4es)
+[20:34:17.814] [Renderers/INFO] Renderer loaded: GL4ES Plus (opengles3 - com.mio.plugin.renderer.gl4esplus)
+[20:34:17.814] [Renderers/INFO] Renderer loaded: LTW (OpenGL 4.6, 1.17+) (opengles3_ltw - com.mio.plugin.renderer.ltw)
+[20:34:17.815] [Renderers/INFO] Renderer loaded: Mesa 25.0.0 RC1 (custom_gallium - com.mio.plugin.renderer.mesa2500.rc1)
+[20:34:17.815] [Renderers/INFO] Renderer loaded: VirGLRenderer (OpenGL 4.3) (gallium_virgl - com.mio.plugin.renderer.virgl)
+[20:34:17.815] [Renderers/INFO] Renderer loaded: Zink (vulkan_zink - com.mio.plugin.renderer.zink)
+[20:34:17.850] [AccountManager/INFO] Loaded 0 auth servers
+[20:34:17.851] [AccountManager/INFO] Loaded 2 accounts
+[20:34:17.855] [GamePathManager/INFO] Loaded 1 game paths
+[20:34:17.855] [VersionsManager/DEBUG] Initiated by GamePathManager.reloadPath: starting to refresh the version list.
+[20:34:17.892] [VersionsManager/INFO] Identified and added version: Optiwurst 1.21.11, Path: (/storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/versions/Optiwurst 1.21.11), Info: 1.21.11, Fabric - 0.20.1
+[20:34:17.914] [VersionsManager/INFO] Identified and added version: Optifine 1.21.11, Path: (/storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/versions/Optifine 1.21.11), Info: 1.21.11, Fabric - 0.20.1
+[20:34:17.943] [VersionsManager/INFO] Identified and added version: 26.3 Fabric 0.20.1, Path: (/storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/versions/26.3 Fabric 0.20.1), Info: 26.3, Fabric - 0.20.1
+[20:34:17.997] [VersionsManager/DEBUG] Version list refreshed, refreshing the current version now.
+[20:34:17.998] [VersionsManager/DEBUG] The current version is: 26.3 Fabric 0.20.1
+[20:34:18.346] [GameLauncher/INFO] JNA native resolved: 5.17.0 -> 5.17.0 (/data/user/0/com.movtery.zalithlauncher.v2/files/games/jna_dir/jna/5.17.0)
+[20:34:18.525] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+[20:34:19.022] [Launcher/INFO] Using DNS servers for game: [68.105.28.11, 68.105.29.11, 1.1.1.1, 1.0.0.1]
