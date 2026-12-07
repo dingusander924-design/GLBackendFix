@@ -58,7 +58,7 @@ def inspect(jar, cls, count):
         p=subprocess.run(["javap","-classpath",str(jar),"-p","-v",cls],capture_output=True,text=True)
         if p.returncode != 0:
             raise SystemExit(f"javap failed for {cls}: {p.stderr}")
-        found=len(re.findall(r"ordinal\\s*=\\s*\\[?0\\]?",p.stdout))
+        found=len(re.findall(r"ordinal\s*=\s*\[?0\]?",p.stdout))
         if found < count:
             raise SystemExit(f"Expected {count} ordinal=0 annotations in {cls}, javap found {found}")
         return entry
