@@ -78,8 +78,8 @@ mods=out/"mods"; mods.mkdir(parents=True,exist_ok=True)
 inputs={
  "preview_OptiFine_26.3_HD_U_K3_pre2.jar":root/"preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar",
  "OptiFabric-Reforged-2.3.4+mc26.3.jar":root/"optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar",
- "GLBackendFix-2.0.0.jar":root/"build/libs/GLBackendFix-2.0.0.jar",
- "Wurst-Client-v7.57-MC26.3.jar":root/"Wurst-Client-v7.57-MC26.3.jar",
+ "GLBackendFix-2.0.0.jar":root/"GLBackendFix-2.0.0.jar",
+ "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar":root/"wurst-26.3-optifine/Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar",
  "litematica-fabric-26.3-0.29.2-ordinal.jar":litematica_jar,
  "malilib-fabric-26.3-0.30.3-ordinal.jar":malilib_jar,
 }
@@ -89,9 +89,9 @@ for name,src in inputs.items():
         if z.testzip(): raise SystemExit(f"Invalid JAR: {src}")
     shutil.copy2(src,mods/name)
     check("JAR integrity",f"{name} ({src.stat().st_size} bytes)")
-with zipfile.ZipFile(mods/"Wurst-Client-v7.57-MC26.3.jar") as z:
+with zipfile.ZipFile(mods/"Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar") as z:
     cfg=json.loads(z.read("wurst.mixins.json")); mix=cfg.get("client",[])
-    for feature in ("remoteview.LevelExtractorMixin","xray.sodium.BlockRendererMixin"):
+    for feature in ("remoteview.LevelExtractorMixin","xray.sodium.BlockRendererMixin","xray.ModelBlockRendererMixin"):
         if feature not in mix: raise SystemExit(f"Wurst feature removed: {feature}")
     if "net/wurstclient/hacks/XRayHack.class" not in z.namelist(): raise SystemExit("Wurst XRayHack class missing")
 check("Wurst features","X-ray and RemoteView preserved")
@@ -122,9 +122,9 @@ Versions:
 - Litematica source branch 26.3, version 0.29.2
 - MaLiLib source branch 26.3, version 0.30.3
 - OptiFine K3 pre2 original and unchanged
-- Wurst 7.57 original and unchanged
+- Wurst 7.57 with only xray.SectionCompilerMixin disabled
 - OptiFabric Reforged 2.3.4 with existing LevelExtractor patch
-- GLBackendFix 2.0.0 rebuilt
+- GLBackendFix 2.0.0 copied byte-for-byte from the repository root
 
 All other mixins are retained. No schematic, ghost-block, placement-preview, Wurst X-ray,
 or RemoteView classes are intentionally removed.
