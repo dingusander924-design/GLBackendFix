@@ -91,10 +91,15 @@ for name,src in inputs.items():
     check("JAR integrity",f"{name} ({src.stat().st_size} bytes)")
 with zipfile.ZipFile(mods/"Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar") as z:
     cfg=json.loads(z.read("wurst.mixins.json")); mix=cfg.get("client",[])
-    for feature in ("remoteview.LevelExtractorMixin","xray.sodium.BlockRendererMixin","xray.ModelBlockRendererMixin"):
+    for feature in ("remoteview.LevelExtractorMixin","xray.sodium.BlockRendererMixin","xray.ModelBlockRendererMixin",
+                    "xray.BlockEntityRenderDispatcherMixin","xray.BlockStateBaseMixin","xray.FluidRendererMixin"):
         if feature not in mix: raise SystemExit(f"Wurst feature removed: {feature}")
-    if "net/wurstclient/hacks/XRayHack.class" not in z.namelist(): raise SystemExit("Wurst XRayHack class missing")
-check("Wurst features","X-ray and RemoteView preserved")
+    if "xray.SectionCompilerMixin" in mix: raise SystemExit("SectionCompiler X-ray hook still declared")
+    names=set(z.namelist())
+    if "net/wurstclient/hacks/XRayHack.class" not in names: raise SystemExit("Wurst XRayHack class missing")
+    if "net/wurstclient/mixin/xray/SectionCompilerMixin.class" not in names:
+        raise SystemExit("SectionCompiler class bytes missing; expected reversible archive-preserving patch")
+check("Wurst features","Only SectionCompiler mixin declaration disabled; XRayHack, other X-ray hooks, and RemoteView retained")
 for name in ("litematica-fabric-26.3-0.29.2-ordinal.jar","malilib-fabric-26.3-0.30.3-ordinal.jar"):
     with zipfile.ZipFile(mods/name) as z:
         if "fabric.mod.json" not in z.namelist(): raise SystemExit(f"Metadata missing: {name}")
@@ -126,8 +131,8 @@ Versions:
 - OptiFabric Reforged 2.3.4 with existing LevelExtractor patch
 - GLBackendFix 2.0.0 copied byte-for-byte from the repository root
 
-All other mixins are retained. No schematic, ghost-block, placement-preview, Wurst X-ray,
-or RemoteView classes are intentionally removed.
+Only the 26.3-only Wurst xray.SectionCompilerMixin declaration is disabled. Its class bytes remain
+inside the JAR for reversibility. All other Wurst X-ray hooks, XRayHack, and RemoteView are retained.
 
 This is a source-built compatibility candidate, not yet verified in a live Android launch.
 If it still fails, use the four Mixin debug JVM arguments in INSTALL-AND-TEST.txt from
@@ -142,8 +147,8 @@ ConditionalMixin and all other existing dependencies.
 Do not install the original Litematica 0.29.1 or MaLiLib 0.30.2 alongside these
 patched replacements. Keep OptiFine K3 pre2 only; do not add pre3.
 
-This candidate changes only the five LevelRenderer local-capture annotations in the
-two source-built mods. OptiFine and Wurst are unchanged.
+This candidate changes five LevelRenderer local-capture annotations in the two source-built mods,
+and disables only the 26.3-only Wurst SectionCompiler X-ray mixin declaration. OptiFine is unchanged.
 
 For the first test, enable JVM args:
 -Dmixin.debug.verbose=true
