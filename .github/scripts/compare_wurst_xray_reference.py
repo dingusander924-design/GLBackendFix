@@ -81,6 +81,25 @@ for jar in JARS:
     except Exception as exc:
         out.append(f"ERROR: {type(exc).__name__}: {exc}")
 
-report = "\n".join(out) + "\n"
+# Explicitly report X-ray feature entry points separately from rendering mixins.
+# This helps distinguish the feature implementation from optional renderer hooks.
+for jar in JARS:
+    if not jar.exists():
+        continue
+    out.append("\\nX-RAY FEATURE CLASS CHECK: " + jar.name)
+    try:
+        with zipfile.ZipFile(jar) as z:
+            names = set(z.namelist())
+            xray_classes = sorted(n for n in names if n.endswith(".class") and
+                                  ("xray" in n.lower() or "xrayhack" in n.lower()))
+            out.append(f"  X-ray-related class files: {len(xray_classes)}")
+            for name in xray_classes:
+                out.append("  " + name)
+            out.append("  XRayHack present: " +
+                       str("net/wurstclient/hacks/XRayHack.class" in names))
+    except Exception as exc:
+        out.append(f"  X-ray class scan error: {exc}")
+
+report = "\\n".join(out) + "\\n"
 pathlib.Path("wurst-xray-reference-comparison.txt").write_text(report, encoding="utf-8")
 print(report)
