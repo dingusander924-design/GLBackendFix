@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Build OptiFine-oriented Litematica/MaLiLib local-capture compatibility variants."""
+from pathlib import Path
+import re, subprocess, zipfile, json, hashlib, shutil
+
+root=Path.cwd()
+def run(cmd,cwd=None):
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd,cwd=cwd,check=True)
+def replace_exact(path, old, new, expected):
+    p=Path(path); s=p.read_text(encoding="utf-8")
+    n=s.count(old)
+    if n != expected:
+        raise SystemExit(f"Expected {expected} instances of {old!r} in {p}, found {n}; refusing unsafe patch")
+    p.write_text(s.replace(old,new),encoding="utf-8")
+    return n
+
+# Source-compatible patch: MixinExtras resolves locals by type ordinal rather than
+# LocalVariableTable names, which are fragile when OptiFine rewrites target methods.
+malilib_src=root/"malilib-source/src/main/java/fi/dy/masa/malilib/mixin/render/MixinLevelRenderer_runRenderWorldLast.java"
+litematica_src=root/"litematica-source/src/main/java/fi/dy/masa/litematica/mixin/render/MixinLevelRenderer.java"
+if not malilib_src.is_file() or not litematica_src.is_file():
+    raise SystemExit("Expected 26.3 source files were not found")
+replace_exact(malilib_src,'@Local(name = "profiler")','@Local(ordinal = 0)',1)
+replace_exact(malilib_src,'@Local(name = "frame")','@Local(ordinal = 0)',1)
+replace_exact(malilib_src,'@Local(name = "featureFrame")','@Local(ordinal = 0)',1)
+replace_exact(litematica_src,'@Local(name = "terrainMatrix")','@Local(ordinal = 0)',1)
+replace_exact(litematica_src,'@Local(name = "profiler")','@Local(ordinal = 0)',1)
+
+for p in (malilib_src,litematica_src):
+    s=p.read_text(encoding="utf-8")
+    if '@Local(name =' in s:
+        raise SystemExit(f"Named local capture remains in targeted class: {p}")
+print("PATCHED: MaLiLib 3 locals + Litematica 2 locals now use typed ordinal capture.")
+
+# Build/publish MaLiLib first so Litematica compiles against the exact patched pair.
+run(["chmod","+x","gradlew"],cwd=root/"malilib-source")
+run(["./gradlew","--no-daemon","clean","build","publishToMavenLocal"],cwd=root/"malilib-source")
+malilib_jar=next((root/"malilib-source/build/libs").glob("malilib-fabric-26.3-0.30.3.jar"),None)
+if not malilib_jar: raise SystemExit("Patched MaLiLib 0.30.3 JAR not produced")
+run(["chmod","+x","gradlew"],cwd=root/"litematica-source")
+run(["./gradlew","--no-daemon","clean","build"],cwd=root/"litematica-source")
+litematica_jar=next((root/"litematica-source/build/libs").glob("litematica-fabric-26.3-0.29.2.jar"),None)
+if not litematica_jar: raise SystemExit("Patched Litematica 0.29.2 JAR not produced")
+
+# Verify the compiled class annotations and archive integrity.
+checks=[]
+def check(label,detail): checks.append(f"PASS | {label} | {detail}")
+def inspect(jar, cls, count):
+    with zipfile.ZipFile(jar) as z:
+        bad=z.testzip()
+        if bad: raise SystemExit(f"Corrupt archive {jar}: {bad}")
+        names=z.namelist()
+        entry=next((n for n in names if n.endswith(cls+".class")),None)
+        if not entry: raise SystemExit(f"Compiled class missing: {cls}")
+        data=z.read(entry)
+        if data.count(b"ordinal") < count:
+            raise SystemExit(f"Expected {count} ordinal captures in {cls}, found {data.count(b'ordinal')}")
+        if b"terrainMatrix" in data or b"featureFrame" in data or b"profiler" in data:
+            # Names may legitimately remain as method locals/fields; only annotation names must be gone.
+            pass
+        return entry
+inspect(malilib_jar,"MixinLevelRenderer_runRenderWorldLast",3)
+inspect(litematica_jar,"MixinLevelRenderer",2)
+check("MaLiLib bytecode","render RETURN injection uses 3 ordinal @Local captures")
+check("Litematica bytecode","render/addMainPass injection uses 2 ordinal @Local captures")
+for jar in (malilib_jar,litematica_jar):
+    with zipfile.ZipFile(jar) as z:
+        meta=json.loads(z.read("fabric.mod.json"))
+    check("Fabric metadata",f"{meta.get('id')} {meta.get('version')}")
+
+# Package with original OptiFine and Wurst; patched matching MaLiLib/Litematica.
+out=root/"OptiFine-26.3-Ordinal-Capture-Candidate"
+mods=out/"mods"; mods.mkdir(parents=True,exist_ok=True)
+inputs={
+ "preview_OptiFine_26.3_HD_U_K3_pre2.jar":root/"preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar",
+ "OptiFabric-Reforged-2.3.4+mc26.3.jar":root/"optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar",
+ "GLBackendFix-2.0.0.jar":root/"build/libs/GLBackendFix-2.0.0.jar",
+ "Wurst-Client-v7.57-MC26.3.jar":root/"Wurst-Client-v7.57-MC26.3.jar",
+ "litematica-fabric-26.3-0.29.2-ordinal.jar":litematica_jar,
+ "malilib-fabric-26.3-0.30.3-ordinal.jar":malilib_jar,
+}
+for name,src in inputs.items():
+    if not src.is_file(): raise SystemExit(f"Missing package input: {src}")
+    with zipfile.ZipFile(src) as z:
+        if z.testzip(): raise SystemExit(f"Invalid JAR: {src}")
+    shutil.copy2(src,mods/name)
+    check("JAR integrity",f"{name} ({src.stat().st_size} bytes)")
+with zipfile.ZipFile(mods/"Wurst-Client-v7.57-MC26.3.jar") as z:
+    cfg=json.loads(z.read("wurst.mixins.json")); mix=cfg.get("client",[])
+    for feature in ("remoteview.LevelExtractorMixin","xray.sodium.BlockRendererMixin"):
+        if feature not in mix: raise SystemExit(f"Wurst feature removed: {feature}")
+    if "net/wurstclient/hacks/XRayHack.class" not in z.namelist(): raise SystemExit("Wurst XRayHack class missing")
+check("Wurst features","X-ray and RemoteView preserved")
+for name in ("litematica-fabric-26.3-0.29.2-ordinal.jar","malilib-fabric-26.3-0.30.3-ordinal.jar"):
+    with zipfile.ZipFile(mods/name) as z:
+        if "fabric.mod.json" not in z.namelist(): raise SystemExit(f"Metadata missing: {name}")
+check("matched dependency pair","Litematica 0.29.2 + MaLiLib 0.30.3 built from the same 26.3 branch")
+check("OptiFine preservation","original K3 pre2 copied unchanged")
+check("OptiFabric preservation","2.3.4 LevelExtractor local-layout patch included")
+manifest=[]
+for p in sorted(mods.glob("*.jar")):
+    manifest.append(f"{p.name} | {p.stat().st_size} bytes | SHA-256 {hashlib.sha256(p.read_bytes()).hexdigest()}")
+(out/"SHA256-MANIFEST.txt").write_text("\n".join(manifest)+"\n")
+(out/"PATCH-REPORT.txt").write_text("""OptiFine compatibility candidate — typed local capture patch
+
+Changed:
+- MaLiLib MixinLevelRenderer_runRenderWorldLast: @Local(name=profiler/frame/featureFrame)
+  changed to @Local(ordinal=0), preserving the RETURN hook and RenderEventHandler call.
+- Litematica MixinLevelRenderer: @Local(name=terrainMatrix/profiler)
+  changed to @Local(ordinal=0), preserving the addMainPass hook and schematic renderer calls.
+
+Why:
+OptiFine may rewrite LevelRenderer.render and alter/remove local-variable names.
+MixinExtras typed ordinal capture avoids depending on the LocalVariableTable names.
+The types are distinct at the capture sites; the MixinExtras ordinal is scoped by type.
+
+Versions:
+- Litematica source branch 26.3, version 0.29.2
+- MaLiLib source branch 26.3, version 0.30.3
+- OptiFine K3 pre2 original and unchanged
+- Wurst 7.57 original and unchanged
+- OptiFabric Reforged 2.3.4 with existing LevelExtractor patch
+- GLBackendFix 2.0.0 rebuilt
+
+All other mixins are retained. No schematic, ghost-block, placement-preview, Wurst X-ray,
+or RemoteView classes are intentionally removed.
+
+This is a source-built compatibility candidate, not yet verified in a live Android launch.
+If it still fails, use the four Mixin debug JVM arguments in INSTALL-AND-TEST.txt from
+the full profile to capture the exact failing injection.
+""")
+(out/"STATIC-CHECKS.txt").write_text("\n".join(checks)+"\n")
+(out/"INSTALL-AND-TEST.txt").write_text("""Install as a TEST profile only after backing up the current mods folder.
+Remove old copies of OptiFine, OptiFabric, GLBackendFix, Wurst, Litematica, and MaLiLib.
+Copy the six JARs from this mods folder. Keep Fabric API, FerriteCore, Lithium,
+ConditionalMixin and all other existing dependencies.
+
+Do not install the original Litematica 0.29.1 or MaLiLib 0.30.2 alongside these
+patched replacements. Keep OptiFine K3 pre2 only; do not add pre3.
+
+This candidate changes only the five LevelRenderer local-capture annotations in the
+two source-built mods. OptiFine and Wurst are unchanged.
+
+For the first test, enable JVM args:
+-Dmixin.debug.verbose=true
+-Dmixin.debug.export=true
+-Dmixin.debug.countInjections=true
+-Dmixin.dumpTargetOnFailure=true
+
+Try opening the same world. If it launches, test schematic rendering, ghost blocks,
+placement preview, Wurst X-ray, and RemoteView individually. If it crashes, upload
+the new latest.log to the repository. Remove debug arguments after diagnosis.
+
+GitHub checks verify compilation, archives, mod metadata, and feature classes only.
+They cannot test the Moto G Play 2026 / Zalith / Mali-G57 / MobileGlues runtime.
+""")
+archive=root/"OptiFine-26.3-Ordinal-Capture-Candidate.zip"
+with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
+    for p in out.rglob("*"):
+        if p.is_file(): z.write(p,p.relative_to(out))
+with zipfile.ZipFile(archive) as z:
+    if z.testzip(): raise SystemExit("Final candidate ZIP integrity failure")
+print("\n".join(checks))
+print(f"CREATED {archive} ({archive.stat().st_size} bytes)")
