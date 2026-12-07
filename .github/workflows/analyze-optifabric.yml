@@ -3,7 +3,7 @@ name: OptiFine OptiFabric Compatibility Analysis
 on:
   push:
     paths:
-      - "preview_OptiFine_26.3_HD_U_K3_pre3.jar"
+      - "preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar"
       - "OptiFabric-Reforged-2.3.1-mc26.3.jar"
       - "latest.log"
       - ".github/scripts/analyze_optifabric.py"
