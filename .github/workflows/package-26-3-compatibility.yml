@@ -1,0 +1,155 @@
+name: Package Minecraft 26.3 OptiFine compatibility set
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/package-26-3-compatibility.yml'
+      - '.github/scripts/build_wurst_26_3.py'
+      - '.github/scripts/patch_optifabric_litematica.py'
+      - 'Wurst-Client-v7.57-MC26.3.jar'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - 'src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle 9.8.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.0'
+
+      - name: Build and verify GLBackendFix
+        run: |
+          gradle --no-daemon clean build
+          python3 .github/scripts/verify_jar.py
+
+      - name: Build Wurst MC 26.3 compatibility candidate
+        run: python3 .github/scripts/build_wurst_26_3.py
+
+      - name: Fetch and patch OptiFabric Reforged 26.x
+        run: |
+          git clone --depth 1 --branch 26.x https://github.com/Kynarain/OptiFabric-Reforged.git optifabric-source
+          python3 .github/scripts/patch_optifabric_litematica.py optifabric-source
+          chmod +x optifabric-source/gradlew
+          cd optifabric-source
+          ./gradlew --no-daemon clean build
+
+      - name: Verify every candidate and assemble profile A
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, shutil, zipfile
+
+          root = Path.cwd()
+          output = root / "compatibility-package"
+          profile = output / "PROFILE-A-KEEP-LITEMATICA"
+          profile.mkdir(parents=True, exist_ok=True)
+
+          inputs = {
+              "GLBackendFix-2.0.0.jar": root / "build/libs/GLBackendFix-2.0.0.jar",
+              "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar": root / "wurst-26.3-optifine/Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar",
+              "OptiFabric-Reforged-2.3.4+mc26.3.jar": root / "optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar",
+          }
+
+          for name, source in inputs.items():
+              if not source.is_file():
+                  raise SystemExit(f"Missing candidate: {source}")
+              with zipfile.ZipFile(source) as jar:
+                  bad = jar.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt JAR {source}: {bad}")
+                  if "fabric.mod.json" not in jar.namelist():
+                      raise SystemExit(f"Missing Fabric metadata: {source}")
+              shutil.copy2(source, profile / name)
+
+          optifabric = profile / "OptiFabric-Reforged-2.3.4+mc26.3.jar"
+          with zipfile.ZipFile(optifabric) as jar:
+              meta = json.loads(jar.read("fabric.mod.json"))
+              if meta.get("id") != "optifabric_reforged" or meta.get("version") != "2.3.4+mc26.3":
+                  raise SystemExit("OptiFabric identity/version mismatch")
+              fixer_name = next((n for n in jar.namelist() if n.endswith("OptifineFixer.class")), None)
+              if not fixer_name:
+                  raise SystemExit("OptiFabric OptifineFixer class missing")
+              fixer = jar.read(fixer_name)
+              if b"LevelExtractor" not in fixer or b"LocalSlotLayoutFix" not in fixer:
+                  raise SystemExit("OptiFabric LevelExtractor local-slot fix not found")
+
+          wurst = profile / "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar"
+          with zipfile.ZipFile(wurst) as jar:
+              config = json.loads(jar.read("wurst.mixins.json"))
+              mixins = config.get("client", [])
+              if "remoteview.LevelExtractorMixin" in mixins:
+                  raise SystemExit("Wurst RemoteView LevelExtractor mixin still enabled")
+              if "xray.sodium.BlockRendererMixin" not in mixins:
+                  raise SystemExit("Wurst X-ray mixin was not preserved")
+              if "net/wurstclient/hacks/XRayHack.class" not in jar.namelist():
+                  raise SystemExit("Wurst XRayHack class missing")
+
+          glfix = profile / "GLBackendFix-2.0.0.jar"
+          with zipfile.ZipFile(glfix) as jar:
+              if "fabric.mod.json" not in jar.namelist():
+                  raise SystemExit("GLBackendFix metadata missing")
+
+          lines = [
+              "Minecraft 26.3 — OptiFine compatibility candidate package",
+              "",
+              "PROFILE A — KEEP LITEMATICA (first choice)",
+              "Install the three JARs in PROFILE-A-KEEP-LITEMATICA into the mods folder.",
+              "Remove the old copies of those same three mods first; do not keep duplicates.",
+              "",
+              "Leave original Litematica 0.29.1 and MaLiLib 0.30.2 installed.",
+              "Keep OptiFine K3 pre3, FerriteCore, Lithium, Fabric API, and other mods unchanged.",
+              "",
+              "Patch intent:",
+              "- OptiFabric adds a LevelExtractor local-slot-layout compatibility fix.",
+              "- Wurst removes only its RemoteView LevelExtractor mixin.",
+              "- Wurst XRayHack and its X-ray mixin are explicitly checked as retained.",
+              "- GLBackendFix is rebuilt from this repository.",
+              "",
+              "IMPORTANT: These candidates pass offline archive/config/class checks only.",
+              "They are not yet confirmed by an Android/Zalith in-game launch test.",
+              "Back up the current mods folder before replacing anything.",
+          ]
+          (output / "INSTALL-INSTRUCTIONS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          manifest = []
+          for path in sorted(profile.glob("*.jar")):
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              manifest.append(f"{path.name} | {path.stat().st_size} bytes | SHA-256 {digest}")
+          (output / "SHA256-MANIFEST.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+
+          archive = root / "Minecraft-26.3-OptiFine-Compatibility-Package.zip"
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as result:
+              for file in output.rglob("*"):
+                  if file.is_file():
+                      result.write(file, file.relative_to(output))
+          with zipfile.ZipFile(archive) as result:
+              bad = result.testzip()
+              if bad:
+                  raise SystemExit(f"Package ZIP integrity failure: {bad}")
+          print(f"Created and verified {archive} ({archive.stat().st_size} bytes)")
+          PY
+
+      - name: Upload complete compatibility package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minecraft-26.3-OptiFine-Compatibility-Package
+          path: Minecraft-26.3-OptiFine-Compatibility-Package.zip
+          if-no-files-found: error
+          retention-days: 30
