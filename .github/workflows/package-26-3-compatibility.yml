@@ -149,7 +149,7 @@ jobs:
               f"Class count: {len(class_files)}",
               "Largest class files (uncompressed bytes):",
           ] + [f"{size:>9}  {name}" for size, name in largest]
-          (output / "OPTIFINE-PRE2-BASELINE.txt").write_text("\\n".join(baseline) + "\\n", encoding="utf-8")
+          (output / "OPTIFINE-PRE2-BASELINE.txt").write_text("\n".join(baseline) + "\n", encoding="utf-8")
 
           manifest = []
           for path in sorted(profile.glob("*.jar")):
