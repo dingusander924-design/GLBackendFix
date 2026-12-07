@@ -1,0 +1,44 @@
+name: Deep LevelRenderer Mixin Inspection
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/scripts/deep_levelrenderer_mixins.py'
+      - '.github/workflows/deep-levelrenderer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build exact OptiFabric Reforged 2.3.4 candidate
+        run: |
+          git clone --depth 1 --branch 26.x https://github.com/Kynarain/OptiFabric-Reforged.git optifabric-source
+          python3 .github/scripts/patch_optifabric_litematica.py optifabric-source
+          chmod +x optifabric-source/gradlew
+          cd optifabric-source
+          ./gradlew --no-daemon clean build
+
+      - name: Dump LevelRenderer mixin annotations and bytecode
+        run: python3 .github/scripts/deep_levelrenderer_mixins.py
+
+      - name: Upload deep diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deep-LevelRenderer-Mixin-Inspection
+          path: deep-levelrenderer-report.txt
+          if-no-files-found: error
+          retention-days: 30
