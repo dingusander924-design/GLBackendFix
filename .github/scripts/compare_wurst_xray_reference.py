@@ -54,7 +54,18 @@ for jar in JARS:
                         fqcn = (package + "." + item).strip(".")
                         classes.add(fqcn)
                         out.append("      " + fqcn)
+            out.append("MIXIN CONFIG ROOT FIELDS: " + json.dumps(
+                {k: v for k, v in data.items() if k not in ("mixins", "client", "server")},
+                sort_keys=True))
             out.append("X-RAY / RENDER RELATED MIXIN CLASS BYTECODE:")
+            # Dump the complete plugin decision logic; older Wurst builds may
+            # selectively disable OptiFine-conflicting X-ray mixins here.
+            plugin_class = "net.wurstclient.WurstMixinPlugin"
+            if plugin_class.replace(".", "/") + ".class" in names:
+                out.append("\\n--- FULL MIXIN PLUGIN BYTECODE " + plugin_class + " ---")
+                p = subprocess.run(["javap", "-classpath", str(jar.resolve()), "-p", "-c", "-v", plugin_class],
+                                   capture_output=True, text=True)
+                out.append(p.stdout or p.stderr)
             # Restrict javap to relevant declared mixins and X-ray/render class names.
             # Scanning every class constant pool for generic words such as "render"
             # makes the comparison needlessly slow without identifying extra mixins.
