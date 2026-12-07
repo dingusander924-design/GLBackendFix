@@ -3,7 +3,7 @@ import json, re, zipfile
 from pathlib import Path
 
 ROOT = Path(".")
-OF = ROOT / "preview_OptiFine_26.3_HD_U_K3_pre3.jar"
+OF = ROOT / "preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar"
 OP = ROOT / "OptiFabric-Reforged-2.3.1-mc26.3.jar"
 LOG = ROOT / "latest.log"
 out = []
@@ -57,7 +57,7 @@ def inspect(path, label):
                 for n in names:
                     if n.endswith(".class") and ("Config" in n or "Version" in n):
                         ss = class_strings(z.read(n))
-                        ss = [x for x in ss if any(k in x.lower() for k in ("optifine", "hd_u", "26.3", "pre3", "version"))]
+                        ss = [x for x in ss if any(k in x.lower() for k in ("optifine", "hd_u", "26.3", "pre2", "version"))]
                         if ss:
                             emit(f"Version strings from {n}:")
                             for s in ss[:40]: emit(f"  {s}")
