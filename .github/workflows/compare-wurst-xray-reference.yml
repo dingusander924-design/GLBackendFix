@@ -28,3 +28,5 @@ jobs:
         with:
           name: Wurst-Xray-Reference-Comparison
           path: wurst-xray-reference-comparison.txt
+
+# The comparison script also prints the complete WurstMixinPlugin decision bytecode.
