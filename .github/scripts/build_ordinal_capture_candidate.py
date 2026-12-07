@@ -54,11 +54,13 @@ def inspect(jar, cls, count):
         entry=next((n for n in names if n.endswith(cls+".class")),None)
         if not entry: raise SystemExit(f"Compiled class missing: {cls}")
         data=z.read(entry)
-        if data.count(b"ordinal") < count:
-            raise SystemExit(f"Expected {count} ordinal captures in {cls}, found {data.count(b'ordinal')}")
-        if b"terrainMatrix" in data or b"featureFrame" in data or b"profiler" in data:
-            # Names may legitimately remain as method locals/fields; only annotation names must be gone.
-            pass
+        import subprocess
+        p=subprocess.run(["javap","-classpath",str(jar),"-p","-v",cls],capture_output=True,text=True)
+        if p.returncode != 0:
+            raise SystemExit(f"javap failed for {cls}: {p.stderr}")
+        found=len(re.findall(r"ordinal\\s*=\\s*\\[?0\\]?",p.stdout))
+        if found < count:
+            raise SystemExit(f"Expected {count} ordinal=0 annotations in {cls}, javap found {found}")
         return entry
 inspect(malilib_jar,"MixinLevelRenderer_runRenderWorldLast",3)
 inspect(litematica_jar,"MixinLevelRenderer",2)
