@@ -1,0 +1,30 @@
+name: Compare Wurst X-ray Reference
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/scripts/compare_wurst_xray_reference.py'
+      - 'Wurst-Client-v7_57-MC1_21_11-OptiFine.jar'
+      - 'Wurst-Client-v7.57-MC26.3.jar'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compare reference and target Wurst JARs
+        run: python3 .github/scripts/compare_wurst_xray_reference.py
+      - name: Upload comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wurst-Xray-Reference-Comparison
+          path: wurst-xray-reference-comparison.txt
