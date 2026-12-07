@@ -7,6 +7,7 @@ on:
       - '.github/workflows/package-26-3-compatibility.yml'
       - '.github/scripts/build_wurst_26_3.py'
       - '.github/scripts/patch_optifabric_litematica.py'
+      - 'preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar'
       - 'Wurst-Client-v7.57-MC26.3.jar'
       - 'build.gradle'
       - 'gradle.properties'
@@ -62,6 +63,7 @@ jobs:
           profile.mkdir(parents=True, exist_ok=True)
 
           inputs = {
+              "preview_OptiFine_26.3_HD_U_K3_pre2.jar": root / "preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar",
               "GLBackendFix-2.0.0.jar": root / "build/libs/GLBackendFix-2.0.0.jar",
               "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar": root / "wurst-26.3-optifine/Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar",
               "OptiFabric-Reforged-2.3.4+mc26.3.jar": root / "optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar",
@@ -74,8 +76,12 @@ jobs:
                   bad = jar.testzip()
                   if bad:
                       raise SystemExit(f"Corrupt JAR {source}: {bad}")
-                  if "fabric.mod.json" not in jar.namelist():
+                  if name != "preview_OptiFine_26.3_HD_U_K3_pre2.jar" and "fabric.mod.json" not in jar.namelist():
                       raise SystemExit(f"Missing Fabric metadata: {source}")
+                  if name == "preview_OptiFine_26.3_HD_U_K3_pre2.jar":
+                      names = set(jar.namelist())
+                      if not any(n.endswith("net/optifine/Config.class") for n in names):
+                          raise SystemExit("K3 pre2 JAR is missing net/optifine/Config.class")
               shutil.copy2(source, profile / name)
 
           optifabric = profile / "OptiFabric-Reforged-2.3.4+mc26.3.jar"
@@ -110,23 +116,40 @@ jobs:
               "Minecraft 26.3 — OptiFine compatibility candidate package",
               "",
               "PROFILE A — KEEP LITEMATICA (first choice)",
-              "Install the three JARs in PROFILE-A-KEEP-LITEMATICA into the mods folder.",
+              "Install the four JARs in PROFILE-A-KEEP-LITEMATICA into the mods folder.",
               "Remove the old copies of those same three mods first; do not keep duplicates.",
               "",
               "Leave original Litematica 0.29.1 and MaLiLib 0.30.2 installed.",
-              "Keep OptiFine K3 pre3, FerriteCore, Lithium, Fabric API, and other mods unchanged.",
+              "Use OptiFine K3 pre2 (the included original JAR); keep FerriteCore, Lithium, Fabric API, and other mods unchanged.",
               "",
               "Patch intent:",
               "- OptiFabric adds a LevelExtractor local-slot-layout compatibility fix.",
               "- Wurst removes only its RemoteView LevelExtractor mixin.",
               "- Wurst XRayHack and its X-ray mixin are explicitly checked as retained.",
               "- GLBackendFix is rebuilt from this repository.",
+              "- OptiFine K3 pre2 is included byte-for-byte unchanged as the selected baseline.",
+              "- No visual settings, OptiFine features, Litematica mixins, or X-ray classes are intentionally removed.",
               "",
               "IMPORTANT: These candidates pass offline archive/config/class checks only.",
+              "The included OptiFine JAR is an unmodified baseline, not an optimized build yet.",
               "They are not yet confirmed by an Android/Zalith in-game launch test.",
               "Back up the current mods folder before replacing anything.",
           ]
           (output / "INSTALL-INSTRUCTIONS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          # Record the untouched OptiFine baseline so future bytecode work can be compared safely.
+          import zipfile as _zipfile
+          optifine_path = profile / "preview_OptiFine_26.3_HD_U_K3_pre2.jar"
+          with _zipfile.ZipFile(optifine_path) as jar:
+              class_files = [n for n in jar.namelist() if n.endswith(".class")]
+              largest = sorted(((jar.getinfo(n).file_size, n) for n in class_files), reverse=True)[:40]
+          baseline = [
+              "OptiFine K3 pre2 static baseline — original JAR is preserved byte-for-byte.",
+              f"Archive size: {optifine_path.stat().st_size} bytes",
+              f"Class count: {len(class_files)}",
+              "Largest class files (uncompressed bytes):",
+          ] + [f"{size:>9}  {name}" for size, name in largest]
+          (output / "OPTIFINE-PRE2-BASELINE.txt").write_text("\\n".join(baseline) + "\\n", encoding="utf-8")
 
           manifest = []
           for path in sorted(profile.glob("*.jar")):
