@@ -55,14 +55,13 @@ for jar in JARS:
                         classes.add(fqcn)
                         out.append("      " + fqcn)
             out.append("X-RAY / RENDER RELATED MIXIN CLASS BYTECODE:")
-            hits = []
-            for name in sorted(names):
-                if not name.endswith(".class"): continue
-                raw = z.read(name)
-                low = name.lower()
-                if any(t.encode() in raw.lower() for t in TERMS) or any(t in low for t in TERMS):
-                    hits.append(name[:-6].replace("/", "."))
-            for cls in sorted(set(hits) | {c for c in classes if any(t in c.lower() for t in TERMS)}):
+            # Restrict javap to relevant declared mixins and X-ray/render class names.
+            # Scanning every class constant pool for generic words such as "render"
+            # makes the comparison needlessly slow without identifying extra mixins.
+            hits = [name[:-6].replace("/", ".") for name in sorted(names)
+                    if name.endswith(".class") and any(t in name.lower() for t in TERMS)]
+            relevant_declared = {c for c in classes if any(t in c.lower() for t in TERMS)}
+            for cls in sorted(set(hits) | relevant_declared):
                 out.append(f"\n--- javap {cls} ---")
                 p = subprocess.run(["javap", "-classpath", str(jar.resolve()), "-p", "-v", cls],
                                    capture_output=True, text=True)
