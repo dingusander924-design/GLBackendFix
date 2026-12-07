@@ -65,7 +65,7 @@ jobs:
           inputs = {
               "preview_OptiFine_26.3_HD_U_K3_pre2.jar": root / "preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar",
               "GLBackendFix-2.0.0.jar": root / "build/libs/GLBackendFix-2.0.0.jar",
-              "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar": root / "wurst-26.3-optifine/Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar",
+              "Wurst-Client-v7.57-MC26.3.jar": root / "Wurst-Client-v7.57-MC26.3.jar",
               "OptiFabric-Reforged-2.3.4+mc26.3.jar": root / "optifabric-source/build/libs/OptiFabric-Reforged-2.3.4+mc26.3.jar",
           }
 
@@ -96,12 +96,12 @@ jobs:
               if b"LevelExtractor" not in fixer or b"LocalSlotLayoutFix" not in fixer:
                   raise SystemExit("OptiFabric LevelExtractor local-slot fix not found")
 
-          wurst = profile / "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar"
+          wurst = profile / "Wurst-Client-v7.57-MC26.3.jar"
           with zipfile.ZipFile(wurst) as jar:
               config = json.loads(jar.read("wurst.mixins.json"))
               mixins = config.get("client", [])
-              if "remoteview.LevelExtractorMixin" in mixins:
-                  raise SystemExit("Wurst RemoteView LevelExtractor mixin still enabled")
+              if "remoteview.LevelExtractorMixin" not in mixins:
+                  raise SystemExit("Original Wurst RemoteView feature was unexpectedly removed")
               if "xray.sodium.BlockRendererMixin" not in mixins:
                   raise SystemExit("Wurst X-ray mixin was not preserved")
               if "net/wurstclient/hacks/XRayHack.class" not in jar.namelist():
@@ -124,8 +124,8 @@ jobs:
               "",
               "Patch intent:",
               "- OptiFabric adds a LevelExtractor local-slot-layout compatibility fix.",
-              "- Wurst removes only its RemoteView LevelExtractor mixin.",
-              "- Wurst XRayHack and its X-ray mixin are explicitly checked as retained.",
+              "- Original Wurst 7.57 is included unchanged; RemoteView and X-ray features are retained.",
+              "- A separate experimental Wurst patch that disables RemoteView is deliberately NOT included.",
               "- GLBackendFix is rebuilt from this repository.",
               "- OptiFine K3 pre2 is included byte-for-byte unchanged as the selected baseline.",
               "- No visual settings, OptiFine features, Litematica mixins, or X-ray classes are intentionally removed.",
