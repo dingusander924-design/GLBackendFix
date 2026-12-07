@@ -1,0 +1,48 @@
+name: Build full OptiFine-first 26.3 profile
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/scripts/build_full_optifine_profile.py'
+      - '.github/workflows/build-full-optifine-profile.yml'
+      - 'preview_OptiFine_26.3_HD_U_K3_pre2 (1).jar'
+      - 'Wurst-Client-v7.57-MC26.3.jar'
+      - 'litematica-fabric-26.3-0.29.1.jar'
+      - 'malilib-fabric-26.3-0.30.2.jar'
+      - 'GLBackendFix-2.0.0.jar'
+      - 'build.gradle'
+      - 'src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build GLBackendFix
+        run: |
+          gradle --no-daemon clean build
+          python3 .github/scripts/verify_jar.py
+      - name: Build patched OptiFabric Reforged
+        run: |
+          git clone --depth 1 --branch 26.x https://github.com/Kynarain/OptiFabric-Reforged.git optifabric-source
+          python3 .github/scripts/patch_optifabric_litematica.py optifabric-source
+          chmod +x optifabric-source/gradlew
+          cd optifabric-source
+          ./gradlew --no-daemon clean build
+      - name: Assemble and run 20+ static checks
+        run: python3 .github/scripts/build_full_optifine_profile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OptiFine-26.3-Full-Test-Profile
+          path: OptiFine-26.3-Full-Test-Profile.zip
+          if-no-files-found: error
+          retention-days: 30
