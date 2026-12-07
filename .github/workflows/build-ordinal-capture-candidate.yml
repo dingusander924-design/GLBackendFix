@@ -1,0 +1,38 @@
+name: Build OptiFine LevelRenderer ordinal-capture candidate
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/scripts/build_ordinal_capture_candidate.py'
+      - '.github/workflows/build-ordinal-capture-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build GLBackendFix
+        run: gradle --no-daemon clean build
+      - name: Fetch source branches and OptiFabric
+        run: |
+          git clone --depth 1 --branch 26.3 https://github.com/sakura-ryoko/malilib.git malilib-source
+          git clone --depth 1 --branch 26.3 https://github.com/sakura-ryoko/litematica.git litematica-source
+          git clone --depth 1 --branch 26.x https://github.com/Kynarain/OptiFabric-Reforged.git optifabric-source
+          python3 .github/scripts/patch_optifabric_litematica.py optifabric-source
+      - name: Build patched MaLiLib and Litematica and assemble candidate
+        run: python3 .github/scripts/build_ordinal_capture_candidate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OptiFine-26.3-Ordinal-Capture-Candidate
+          path: OptiFine-26.3-Ordinal-Capture-Candidate.zip
+          if-no-files-found: error
+          retention-days: 30
