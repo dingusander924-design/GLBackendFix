@@ -1,0 +1,30 @@
+name: Diagnose LevelRenderer startup crash
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/scripts/analyze_levelrenderer_mixins.py'
+      - '.github/workflows/diagnose-levelrenderer.yml'
+      - '*.jar'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Trace LevelRenderer mixins across every uploaded mod
+        run: python3 .github/scripts/analyze_levelrenderer_mixins.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LevelRenderer-Mixin-Diagnostic
+          path: levelrenderer-mixin-report.txt
+          if-no-files-found: error
