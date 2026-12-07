@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Create a standalone MC 26.3 Wurst candidate without its OptiFine-conflicting LevelExtractor mixin.
+"""Create an OptiFine-oriented Wurst 26.3 candidate from the repository's baseline JAR.
 
-No 1.21.11 reference JAR is used. The original MC 26.3 Wurst classes and all
-other mixins (including X-ray) are retained.
+The 1.21.11 OptiFine reference has no xray.SectionCompilerMixin. This 26.3-only
+hook rewrites SectionCompiler.getOrBeginLayer and is not required for the core
+XRayHack implementation. Disable only that additional hook; retain the rest
+of X-ray, RemoteView, and every other Wurst feature.
 """
 import json
 import pathlib
@@ -13,14 +15,24 @@ TARGET = ROOT / "Wurst-Client-v7.57-MC26.3.jar"
 OUT_DIR = ROOT / "wurst-26.3-optifine"
 OUTPUT = OUT_DIR / "Wurst-Client-v7.57-MC26.3-OptiFine-XrayFix.jar"
 CONFIG = "wurst.mixins.json"
-XRAY_MIXIN = "xray.sodium.BlockRendererMixin"
-LEVEL_EXTRACTOR_MIXIN = "remoteview.LevelExtractorMixin"
+REMOVE = "xray.SectionCompilerMixin"
+KEEP = (
+    "xray.BlockEntityRenderDispatcherMixin",
+    "xray.BlockStateBaseMixin",
+    "xray.FluidRendererMixin",
+    "xray.ModelBlockRendererMixin",
+    "xray.indigo.AltModelBlockRendererImplMixin",
+    "xray.sodium.AbstractBlockRenderContextMixin",
+    "xray.sodium.BlockRendererMixin",
+    "xray.sodium.DefaultFluidRendererMixin",
+    "remoteview.LevelExtractorMixin",
+)
 
 def fail(message):
     raise SystemExit("ERROR: " + message)
 
 if not TARGET.is_file():
-    fail(f"Required MC 26.3 input JAR missing: {TARGET}")
+    fail(f"Required MC 26.3 baseline JAR missing: {TARGET}")
 
 with zipfile.ZipFile(TARGET) as source:
     bad = source.testzip()
@@ -34,14 +46,13 @@ with zipfile.ZipFile(TARGET) as source:
 
     cfg = json.loads(source.read(CONFIG))
     client = cfg.get("client", [])
-    if XRAY_MIXIN not in client:
-        fail("Target 26.3 config does not contain the expected X-ray BlockRenderer mixin")
-    if LEVEL_EXTRACTOR_MIXIN not in client:
-        fail("Target 26.3 config does not contain remoteview.LevelExtractorMixin; refusing an unnecessary rewrite")
+    if REMOVE not in client:
+        fail(f"Expected 26.3-only X-ray hook not found: {REMOVE}")
+    for feature in KEEP:
+        if feature not in client:
+            fail(f"Required X-ray/RemoteView mixin missing from baseline: {feature}")
 
-    # Remove only the Wurst RemoteView injection into LevelExtractor. Preserve
-    # the X-ray mixin, every unrelated mixin, and any existing plugin setting.
-    cfg["client"] = [name for name in client if name != LEVEL_EXTRACTOR_MIXIN]
+    cfg["client"] = [name for name in client if name != REMOVE]
     config_bytes = (json.dumps(cfg, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     entries = [(info, source.read(info.filename)) for info in source.infolist()
                if info.filename != CONFIG
@@ -61,13 +72,19 @@ with zipfile.ZipFile(OUTPUT) as result:
         fail(f"Output ZIP integrity failure at {bad}")
     names = set(result.namelist())
     cfg = json.loads(result.read(CONFIG))
-    if LEVEL_EXTRACTOR_MIXIN in cfg.get("client", []):
-        fail("Output still contains the conflicting LevelExtractor mixin")
-    if XRAY_MIXIN not in cfg.get("client", []):
-        fail("Output no longer contains the original X-ray BlockRenderer mixin")
+    if REMOVE in cfg.get("client", []):
+        fail("Output still declares the disabled SectionCompiler X-ray hook")
+    for feature in KEEP:
+        if feature not in cfg.get("client", []):
+            fail(f"Output unexpectedly lost required feature mixin: {feature}")
     if "net/wurstclient/hacks/XRayHack.class" not in names:
-        fail("Output is missing the original X-ray hack class")
+        fail("Output is missing the original XRayHack feature class")
+    for cls in ("BlockEntityRenderDispatcherMixin", "BlockStateBaseMixin",
+                "FluidRendererMixin", "ModelBlockRendererMixin"):
+        if f"net/wurstclient/mixin/xray/{cls}.class" not in names:
+            fail(f"Output is missing core X-ray implementation class: {cls}")
 
 print(f"Created: {OUTPUT}")
 print(f"Size: {OUTPUT.stat().st_size} bytes")
-print("Verified: only remoteview.LevelExtractorMixin was removed; X-ray and all other original 26.3 content were preserved.")
+print("Verified: disabled only xray.SectionCompilerMixin.")
+print("Verified: XRayHack, core X-ray mixins, Sodium/Indigo optional hooks, and RemoteView remain.")
