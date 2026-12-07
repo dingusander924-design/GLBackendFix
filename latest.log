@@ -1,6 +1,26 @@
-[20:34:25] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
-[20:34:25] [main/INFO]: Mappings not present!
-[20:34:25] [main/INFO]: Loading 58 mods:
+[20:51:39] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[20:51:39] [main/INFO]: Mappings not present!
+[20:51:39] [main/INFO]: Loading 76 mods:
+	- buildprint 0.1.49+26.3
+	   |-- com_twelvemonkeys_common_common-image 3.15.3
+	   |-- com_twelvemonkeys_common_common-io 3.15.3
+	   |-- com_twelvemonkeys_common_common-lang 3.15.3
+	   |-- com_twelvemonkeys_imageio_imageio-core 3.15.3
+	   |-- com_twelvemonkeys_imageio_imageio-metadata 3.15.3
+	   |-- com_twelvemonkeys_imageio_imageio-webp 3.15.3
+	   |-- voxelsprout_account 0.207.14
+	   |-- voxelsprout_controls 0.207.14
+	   |-- voxelsprout_core 0.207.14
+	   |-- voxelsprout_edit 0.207.14
+	   |-- voxelsprout_feedback 0.207.14
+	   |-- voxelsprout_ghost 0.207.14
+	   |-- voxelsprout_gizmo 0.207.14
+	   |-- voxelsprout_hooks 0.207.14
+	   |-- voxelsprout_onboarding 0.207.14
+	   |-- voxelsprout_render 0.207.14
+	   |-- voxelsprout_report 0.207.14
+	   |-- voxelsprout_rules 0.207.14
+	   \-- voxelsprout_ui 0.207.14
 	- conditional-mixin 0.6.4
 	- fabric-api 0.169.0+26.3
 	   |-- fabric-advancement-api-v1 1.0.4+12f409e25d
@@ -53,95 +73,1192 @@
 	- ferritecore 9.0.0
 	- glbackendfix 2.0.0
 	- java 25
-	- litematica 0.29.2
 	- lithium 0.26.5+mc26.3
-	- malilib 0.30.3
 	- minecraft 26.3
 	- optifabric_reforged 2.3.4+mc26.3
 	- wurst 7.57-MC26.3
-[20:34:25] [main/WARN]: Found 1 non-fabric mod:
+[20:51:39] [main/WARN]: Found 1 non-fabric mod:
 	- preview_OptiFine_26.3_HD_U_K3_pre2.jar
-[20:34:26] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
-[20:34:27] [main/INFO]: Loaded configuration file for Lithium: 170 options available, 0 override(s) found.
-[20:34:32] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/model/AbstractBlockRenderContext (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/model/AbstractBlockRenderContext)
-[20:34:32] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer)
-[20:34:32] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer)
-[20:34:37] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[20:34:46] [main/WARN]: Did not find udev library in operating system. Some features may not work.
-[20:34:47] [main/WARN]: File not found or not readable: /proc/stat
-[20:34:47] [main/WARN]: File not found or not readable: /etc/os-release
-[20:34:47] [main/WARN]: File not found or not readable: /etc/lsb-release
-[20:34:47] [main/WARN]: File not found or not readable: /proc/version
-[20:34:48] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 3459 milliseconds
-[20:34:52] [main/WARN]: File not found or not readable: /etc/os-release
-[20:34:52] [main/WARN]: File not found or not readable: /etc/lsb-release
-[20:34:52] [main/WARN]: File not found or not readable: /proc/version
-[20:34:52] [main/ERROR]: Failed to print exception
-java.lang.NoClassDefFoundError: Could not initialize class net.optifine.reflect.Reflector
-	at knot//net.optifine.reflect.ReflectorForge.<clinit>(ReflectorForge.java:28)
-	at knot//net.optifine.Config.getOptiFineResourceStream(Config.java:335)
-	at knot//net.optifine.Config.getBuild(Config.java:312)
-	at knot//net.optifine.CrashReporter.extendCrashReport(CrashReporter.java:118)
-	at knot//net.optifine.CrashReporter.onCrashReport(CrashReporter.java:43)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:195)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:221)
-	at knot//net.minecraft.client.Minecraft.saveReport(Minecraft.java:1027)
-	at knot//net.minecraft.client.Minecraft.saveReportAndShutdownSoundManager(Minecraft.java:1058)
-	at knot//net.minecraft.client.Minecraft.crash(Minecraft.java:1053)
-	at knot//net.minecraft.client.main.Main.main(Main.java:252)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at mio.Wrapper.main(Wrapper.java:21)
-Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.RuntimeException: Mixin transformation of net.minecraft.client.renderer.LevelRenderer failed [in thread "main"]
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:441)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:337)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
-	at java.base/java.lang.Class.getDeclaredFields0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:2917)
-	at java.base/java.lang.Class.getDeclaredFields(Class.java:2247)
-	at knot//net.optifine.reflect.FieldLocatorTypes.<init>(FieldLocatorTypes.java:25)
-	at knot//net.optifine.reflect.Reflector.<clinit>(Reflector.java:441)
-	at knot//net.minecraft.CrashReport.getExceptionMessage(CrashReport.java:125)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:206)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:221)
-	at knot//net.minecraft.CrashReport.preload(CrashReport.java:352)
-	at knot//net.minecraft.client.main.Main.main(Main.java:172)
-	... 6 more
-[20:34:52] [main/ERROR]: Could not save crash report to /storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/versions/26.3 Fabric 0.20.1/crash-reports/crash-2026-12-06_20.34.52-client.txt
-java.lang.NoClassDefFoundError: Could not initialize class net.optifine.reflect.Reflector
-	at knot//net.minecraft.CrashReport.getDetails(CrashReport.java:76)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:215)
-	at knot//net.minecraft.CrashReport.saveToFile(CrashReport.java:245)
-	at knot//net.minecraft.CrashReport.saveToFile(CrashReport.java:260)
-	at knot//net.minecraft.client.Minecraft.saveReport(Minecraft.java:1040)
-	at knot//net.minecraft.client.Minecraft.saveReportAndShutdownSoundManager(Minecraft.java:1058)
-	at knot//net.minecraft.client.Minecraft.crash(Minecraft.java:1053)
-	at knot//net.minecraft.client.main.Main.main(Main.java:252)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at mio.Wrapper.main(Wrapper.java:21)
-Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.RuntimeException: Mixin transformation of net.minecraft.client.renderer.LevelRenderer failed [in thread "main"]
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:441)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:337)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
-	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
-	at java.base/java.lang.Class.getDeclaredFields0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:2917)
-	at java.base/java.lang.Class.getDeclaredFields(Class.java:2247)
-	at knot//net.optifine.reflect.FieldLocatorTypes.<init>(FieldLocatorTypes.java:25)
-	at knot//net.optifine.reflect.Reflector.<clinit>(Reflector.java:441)
-	at knot//net.minecraft.CrashReport.getExceptionMessage(CrashReport.java:125)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:206)
-	at knot//net.minecraft.CrashReport.getFriendlyReport(CrashReport.java:221)
-	at knot//net.minecraft.CrashReport.preload(CrashReport.java:352)
-	at knot//net.minecraft.client.main.Main.main(Main.java:172)
-	... 6 more
+[20:51:40] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/storage/emulated/0/Android/data/com.movtery.zalithlauncher.v2/files/.minecraft/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[20:51:41] [main/INFO]: Loaded configuration file for Lithium: 170 options available, 0 override(s) found.
+[20:51:42] [main/WARN]: Error loading class: dev/engine_room/flywheel/impl/visualization/VisualizationManagerImpl (java.lang.ClassNotFoundException: dev/engine_room/flywheel/impl/visualization/VisualizationManagerImpl)
+[20:51:42] [main/WARN]: Error loading class: fi/dy/masa/tweakeroo/config/FeatureToggle (java.lang.ClassNotFoundException: fi/dy/masa/tweakeroo/config/FeatureToggle)
+[20:51:45] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/model/AbstractBlockRenderContext (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/model/AbstractBlockRenderContext)
+[20:51:45] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer)
+[20:51:45] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer (java.lang.ClassNotFoundException: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer)
+[20:51:51] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[20:51:59] [main/WARN]: Did not find udev library in operating system. Some features may not work.
+[20:51:59] [main/WARN]: File not found or not readable: /proc/stat
+[20:52:00] [main/WARN]: File not found or not readable: /etc/os-release
+[20:52:00] [main/WARN]: File not found or not readable: /etc/lsb-release
+[20:52:00] [main/WARN]: File not found or not readable: /proc/version
+[20:52:00] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 3308 milliseconds
+[20:52:04] [main/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.canUpdate
+[20:52:04] [main/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.logging.CrashReportExtender
+[20:52:06] [main/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.tags.ItemTags.create
+[20:52:23] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[20:52:23] [Render thread/INFO]: Setting user: FemboyLover69
+[20:52:23] [Render thread/INFO]: BuildPrint initialized
+[20:52:25] [Render thread/INFO]: [STDOUT]: Starting Wurst Client...
+[20:52:26] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:168)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:451)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:118)
+	... 5 more
+[20:52:28] [Render thread/INFO]: BuildPrint client initialized
+[20:52:28] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[20:52:28] [Render thread/INFO]: VoxelSprout libraries (fabric): core 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-core-0.207.14.jar); ui 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-ui-0.207.14.jar); controls 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-controls-0.207.14.jar); render 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-render-0.207.14.jar); ghost 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-ghost-0.207.14.jar); gizmo 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-gizmo-0.207.14.jar); onboarding 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-onboarding-0.207.14.jar); account 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-account-0.207.14.jar); edit 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-edit-0.207.14.jar); report 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-report-0.207.14.jar); feedback 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-feedback-0.207.14.jar); hooks 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-hooks-0.207.14.jar); rules 0.207.14 (built 0a075cb9 2026-12-06 06:27 UTC, from buildprint:META-INF/jars/voxelsprout-rules-0.207.14.jar)
+[20:52:29] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.settings.KeyConflictContext
+[20:52:29] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.client.KeyMapping.getKeyModifier
+[20:52:29] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraft.launchwrapper.Launch
+[20:52:29] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.versions.forge.ForgeVersion
+[20:52:29] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.loading.ClientModLoader
+[20:52:29] [Render thread/INFO]: Backend library: LWJGL version 3.4.1-snapshot
+[20:52:30] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[20:52:30] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[20:52:30] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[20:52:30] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: 
+[20:52:30] [Render thread/INFO]: SDL [APPLICATION]: pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+[20:52:31] [Render thread/INFO]: [OptiFine] 
+[20:52:31] [Render thread/INFO]: [OptiFine] OptiFine_26.3_HD_U_K3_pre2
+[20:52:31] [Render thread/INFO]: [OptiFine] Build: 20261130-200812
+[20:52:31] [Render thread/INFO]: [OptiFine] OS: Linux (aarch64) version Android-16
+[20:52:31] [Render thread/INFO]: [OptiFine] Java: 25.0.5.1-internal, N/A
+[20:52:31] [Render thread/INFO]: [OptiFine] VM: OpenJDK 64-Bit Server VM (mixed mode), Oracle Corporation
+[20:52:31] [Render thread/INFO]: [OptiFine] SDL: 3.5.0, Android
+[20:52:31] [Render thread/INFO]: [OptiFine] OpenGL: Mali-G57 MC2 | OpenGL ES 3.2, version 4.0.0 MobileGlues 2.0.0.20, Swung0x48, BZLZHH, Tungsten
+[20:52:31] [Render thread/INFO]: [OptiFine] OpenGL Version: 4.0.0
+[20:52:31] [Render thread/INFO]: [OptiFine] Maximum texture size: 8192x8192
+[20:52:31] [VersionCheck/INFO]: [OptiFine] Checking for new version
+[20:52:31] [Render thread/INFO]: [Shaders] OpenGL Version: 4.0.0 MobileGlues 2.0.0.20
+[20:52:31] [Render thread/INFO]: [Shaders] Vendor:  Swung0x48, BZLZHH, Tungsten
+[20:52:31] [Render thread/INFO]: [Shaders] Renderer: Mali-G57 MC2 | OpenGL ES 3.2
+[20:52:31] [Render thread/INFO]: [Shaders] Capabilities:  2.0  2.1  3.0  3.2  4.0 
+[20:52:31] [Render thread/INFO]: [Shaders] GL_MAX_DRAW_BUFFERS: 8
+[20:52:31] [Render thread/INFO]: [Shaders] GL_MAX_COLOR_ATTACHMENTS: 8
+[20:52:31] [Render thread/INFO]: [Shaders] GL_MAX_TEXTURE_IMAGE_UNITS: 32
+[20:52:31] [Render thread/INFO]: [Shaders] Load shaders configuration.
+[20:52:31] [Render thread/INFO]: [Shaders] No shaderpack loaded.
+[20:52:31] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.fml.ModList
+[20:52:31] [Render thread/INFO]: Using graphics backend OpenGL, using drivers: 4.0.0 MobileGlues 2.0.0.20
+[20:52:31] [Render thread/INFO]: Using graphics device: Mali-G57 MC2 | OpenGL ES 3.2 (Swung0x48, BZLZHH, Tungsten)
+[20:52:31] [Render thread/INFO]: Using graphics device extensions: GL_ARB_buffer_storage, GL_ARB_vertex_attrib_binding
+[20:52:31] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.fml.loading.ImmediateWindowHandler
+[20:52:31] [Render thread/INFO]: Created window using SDL video driver: android
+[20:52:31] [Render thread/ERROR]: Couldn't leave fullscreen: That operation is not supported
+[20:52:31] [VersionCheck/INFO]: [OptiFine] java.io.FileNotFoundException: http://optifine.net/version/26.3/HD_U.txt
+[20:52:31] [Render thread/WARN]: [OptiFine] (Reflector) java.lang.ClassNotFoundException: sun.misc.SharedSecrets
+[20:52:31] [Render thread/WARN]: [OptiFine] (Reflector) java.lang.ClassNotFoundException: jdk.internal.misc.SharedSecrets
+[20:52:31] [Render thread/WARN]: Failed to set window icon: That operation is not supported
+[20:52:31] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.common.MinecraftForge
+[20:52:32] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.ForgeHooksClient
+[20:52:33] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.ForgeEventFactoryClient
+[20:52:33] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.gui.overlay.ForgeLayeredDraw
+[20:52:34] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[20:52:34] [Download-2/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:204)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[20:52:36] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, buildprint, conditional-mixin, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, lithium, optifabric_reforged, voxelsprout_account, voxelsprout_controls, voxelsprout_edit, voxelsprout_feedback, voxelsprout_ghost, voxelsprout_onboarding, voxelsprout_render, voxelsprout_report, voxelsprout_ui, wurst
+[20:52:36] [Render thread/INFO]: [OptiFine] *** Reloading resources ***
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:36] [Render thread/INFO]: [OptiFine] *** Reloading textures ***
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:36] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:37] [Worker-Main-5/WARN]: [OptiFine] Resource not found: minecraft:shaders/post/fxaa_of_2x.json
+[20:52:37] [Worker-Main-5/WARN]: [OptiFine] Resource not found: minecraft:shaders/post/fxaa_of_4x.json
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/celestials.png
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/decorated_pot.png
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/paintings.png
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-2/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/particles.png
+[20:52:37] [Worker-Main-2/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/shield_patterns.png
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/banner_patterns.png
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_2, 3 -> 9
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/map_decorations.png
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/blocks.png
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Register block sprites
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/chest.png
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/gui.png
+[20:52:37] [Worker-Main-3/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/items.png
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-7/INFO]: [OptiFine] Register item sprites
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Pre-stitch: minecraft:textures/atlas/shulker_boxes.png
+[20:52:37] [Worker-Main-5/INFO]: [OptiFine] Multitexture: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Render thread/INFO]: [OptiFine] *** Reflector Forge ***
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.internal.BrandingControl
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.event.level.ChunkEvent$Load
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.event.level.ChunkEvent$Unload
+[20:52:37] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:37] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.ColorResolverManager
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.logging.CrashReportAnalyser
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.EntitySpectatorShaderManager
+[20:52:37] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.eventbus.api.bus.EventBus
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_1, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_0, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_11, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_10, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:orange_poplar_2, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:orange_poplar_1, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_9, 5 -> 10
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_8, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:orange_poplar_4, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:orange_poplar_3, 5 -> 10
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_3, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_2, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_1, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_0, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_7, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_6, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_5, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_4, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_11, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:pale_oak_10, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:trial_omen, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:red_poplar_4, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:raid_omen, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:red_poplar_2, 5 -> 10
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:red_poplar_3, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:red_poplar_1, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:yellow_poplar_4, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:yellow_poplar_3, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:yellow_poplar_2, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:yellow_poplar_1, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_6, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_5, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_10, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_4, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_3, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_9, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_8, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_11, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:cherry_7, 3 -> 9
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_7, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_6, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_9, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_8, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_1, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_0, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_3, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_2, 5 -> 10
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_5, 5 -> 10
+[20:52:38] [Worker-Main-2/INFO]: [OptiFine] Scaled non power of 2: minecraft:leaf_4, 5 -> 10
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-5/INFO]: Found unifont_pua-17.0.01.hex, loading
+[20:52:38] [Worker-Main-2/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.world.entity.Entity.isInWaterOrSwimmable
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.world.entity.boss.enderdragon.EnderDragon.getParts
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeBlockState.getSoundType
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeBlockState.getStateAtViewpoint
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeBlockState.shouldDisplayFluidOverlay
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.getEyeInFluidType
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.getParts
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.hasCustomOutlineRendering
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.isMultipartEntity
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.onAddedToWorld
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.onRemovedFromWorld
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeEntity.shouldRiderSit
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.event.ForgeEventFactory
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.client.model.ForgeFaceData.calculateNormals
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.common.ForgeHooks
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraftforge.common.ForgeConfigSpec.childConfig
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraftforge.common.ForgeConfigSpec$ConfigValue.defaultSupplier
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraftforge.common.ForgeConfigSpec$ConfigValue.spec
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.ForgeConfigSpec$ConfigValue.get
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:container/bundle/bundle_progressbar_fill, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:widget/scroller_background, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:container/bundle/bundle_progressbar_full, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:hud/locator_bar_arrow_up, 7 -> 14
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:friends/loading, 5 -> 10
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:container/villager/scroller, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:widget/scroller, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: voxelsprout_common:vanilla/changed, 5 -> 10
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.world.level.chunk.ChunkAccess.getWorldForge
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.common.extensions.IForgeItemStack
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.client.KeyMapping.setKeyConflictContext
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.client.KeyMapping.setKeyModifierAndCode
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:container/villager/scroller_disabled, 6 -> 12
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled too small texture: voxelsprout_common:vanilla/empty, 1 -> 8
+[20:52:38] [Worker-Main-3/INFO]: [OptiFine] Scaled non power of 2: minecraft:hud/locator_bar_arrow_down, 7 -> 14
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.client.particle.ParticleResources.getProvider
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.state.level.PlayerRenderState.customBlockOverlay
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.state.level.PlayerRenderState.customFluidOverlay 
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.state.level.PlayerRenderState.customFireOverlay 
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraftforge.common.extensions.IForgeBlockEntity.getRenderBoundingBox
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.FramePassManager
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.model.geometry.GeometryLoaderManager
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.ItemDecoratorHandler
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.settings.KeyModifier
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.fml.ModContainer
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.gui.ModListScreen
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.fml.ModLoader
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.gui.TitleScreenModUpdateIndicator
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.event.PlayLevelSoundEvent
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.RenderBlockScreenEffectEvent$OverlayType
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.CustomizeGuiOverlayEvent$BossEventProgress
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.RenderNameTagEvent
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.RenderTooltipEvent
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.RenderTooltipEvent$Pre
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.client.event.ScreenshotEvent
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Class not present: net.minecraftforge.server.ServerLifecycleHooks
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Method not present: net.minecraft.client.particle.TerrainParticle.updateSprite
+[20:52:38] [Render thread/INFO]: [OptiFine] *** Reflector Vanilla ***
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:38] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:38] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.entity.layers.RopesLayer.(type: class net.minecraft.client.renderer.rendertype.RenderType, index: 0)
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.blockentity.ChestRenderer.(type: class net.minecraft.client.model.object.chest.ChestModel, index: 0)
+[20:52:39] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.blockentity.ChestRenderer.(type: class net.minecraft.client.model.object.chest.ChestModel, index: 1)
+[20:52:39] [Render thread/INFO]: [OptiFine] (Reflector) Field not present: net.minecraft.client.renderer.blockentity.ChestRenderer.(type: class net.minecraft.client.model.object.chest.ChestModel, index: 2)
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-2/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:39] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:39] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:40] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:40] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:40] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:40] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:40] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:40] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:40] [Worker-Main-4/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:40] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:40] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/00_glass_white/glass_pane_white.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/00_glass_white/glass_white.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/01_glass_orange/glass_orange.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/01_glass_orange/glass_pane_orange.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/02_glass_magenta/glass_magenta.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/02_glass_magenta/glass_pane_magenta.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/03_glass_light_blue/glass_light_blue.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/03_glass_light_blue/glass_pane_light_blue.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/04_glass_yellow/glass_pane_yellow.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/04_glass_yellow/glass_yellow.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/05_glass_lime/glass_lime.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/05_glass_lime/glass_pane_lime.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/06_glass_pink/glass_pane_pink.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/06_glass_pink/glass_pink.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/07_glass_gray/glass_gray.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/07_glass_gray/glass_pane_gray.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/08_glass_light_gray/glass_light_gray.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/08_glass_light_gray/glass_pane_light_gray.properties
+[20:52:41] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/09_glass_cyan/glass_cyan.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/09_glass_cyan/glass_pane_cyan.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/10_glass_purple/glass_pane_purple.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/10_glass_purple/glass_purple.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/11_glass_blue/glass_blue.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/11_glass_blue/glass_pane_blue.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/12_glass_brown/glass_brown.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/12_glass_brown/glass_pane_brown.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/13_glass_green/glass_green.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/13_glass_green/glass_pane_green.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/14_glass_red/glass_pane_red.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/14_glass_red/glass_red.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/15_glass_black/glass_black.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/15_glass_black/glass_pane_black.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/20_glass/glass.properties
+[20:52:42] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/20_glass/glass_pane.properties
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/21_tinted_glass/tinted_glass.properties
+[20:52:43] [Worker-Main-7/INFO]: [OptiFine] Waiting for model sprites
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/30_bookshelf/bookshelf.properties
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/40_sandstone/sandstone.properties
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] ConnectedTextures: optifine/ctm/default/41_red_sandstone/red_sandstone.properties
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] Multipass connected textures: false
+[20:52:43] [Worker-Main-4/INFO]: [OptiFine] BetterGrass: Parsing default configuration optifine/bettergrass.properties
+[20:52:45] [Worker-Main-5/INFO]: [OptiFine] CustomItems: Collecting model sprites
+[20:52:45] [Worker-Main-7/INFO]: [OptiFine] CustomItems: Registering sprites
+[20:52:52] [Render thread/INFO]: OpenAL initialized on device OpenSL
+[20:52:52] [Render thread/INFO]: Sound engine started
+[20:52:52] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 1
+[20:52:52] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:52] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:52] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:52] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:52] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[20:52:52] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:52] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/blocks.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Update block sprites
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 56
+[20:52:53] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Update item sprites
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:53] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 6
+[20:52:53] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:53] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:53] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[20:52:53] [Render thread/INFO]: [OptiFine] Animated sprites: 0
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/items.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/particles.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/banner_patterns.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/chest.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/shulker_boxes.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/map_decorations.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/celestials.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/blocks.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/shield_patterns.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/gui.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:53] [Render thread/WARN]: Duplicate sprite minecraft:optifine/ctm/default/empty from atlas minecraft:textures/atlas/decorated_pot.png, already defined in atlas minecraft:textures/atlas/paintings.png. This will be rejected in a future version
+[20:52:55] [Render thread/INFO]: [OptiFine] *** Reloading custom textures ***
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:52:55] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: armadillo_baby, name: left_ear_cube
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: bee_baby, name: left_antenna
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: bee_baby, name: right_antenna
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: camel_baby, name: hump
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: chicken_baby, name: head
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: chicken_baby, name: bill
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: chicken_baby, name: chin
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: cold_chicken_baby, name: head
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: cold_chicken_baby, name: bill
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: cold_chicken_baby, name: chin
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: warm_chicken_baby, name: head
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: warm_chicken_baby, name: bill
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: warm_chicken_baby, name: chin
+[20:52:59] [Render thread/WARN]: [OptiFine] Error registering CEM model: donkey, java.util.NoSuchElementException: Can't find part head_parts
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: goat_baby, name: nose
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: hoglin_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: horse_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: horse_baby, name: mouth
+[20:52:59] [Render thread/WARN]: [OptiFine] Error registering CEM model: mule, java.util.NoSuchElementException: Can't find part head_parts
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: piglin_baby, name: left_sleeve
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: piglin_baby, name: right_sleeve
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: piglin_baby, name: left_pants
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: piglin_baby, name: right_pants
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: piglin_baby, name: jacket
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit, name: left_foot
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit, name: right_foot
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit, name: nose
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit_baby, name: left_foot
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit_baby, name: right_foot
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: rabbit_baby, name: nose
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: skeleton_horse_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: skeleton_horse_baby, name: mouth
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_right_bottom
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_right_middle
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_right_top
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_left_top
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_left_middle
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: strider_baby, name: hair_left_bottom
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: turtle_baby, name: body2
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: villager_baby, name: bodywear
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: wolf_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zoglin_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombie_horse_baby, name: mane
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombie_horse_baby, name: mouth
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombified_piglin_baby, name: left_sleeve
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombified_piglin_baby, name: right_sleeve
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombified_piglin_baby, name: left_pants
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombified_piglin_baby, name: right_pants
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: zombified_piglin_baby, name: jacket
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: villager_baby_no_hat, name: bodywear
+[20:52:59] [Render thread/WARN]: [OptiFine] Model renderer not found, model: wolf_baby_collar, name: mane
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62dfa8e4, id: buildprint
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4383a3cb, id: conditional-mixin
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@508ac123, id: fabric-advancement-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@1b62a9a7, id: fabric-api
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4e5baa7, id: fabric-api-base
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5aa6dc0b, id: fabric-api-lookup-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5c239da5, id: fabric-biome-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@52023817, id: fabric-block-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7b1b9072, id: fabric-block-getter-api-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@17b14d9e, id: fabric-command-api-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@57bf3478, id: fabric-content-registries-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@14be6c18, id: fabric-convention-tags-v2
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3301f6fd, id: fabric-crash-report-info-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2e4190be, id: fabric-creative-tab-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@736dfa, id: fabric-data-attachment-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@674a0f40, id: fabric-data-generation-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5bc0ab4a, id: fabric-debug-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@79a604ec, id: fabric-dimensions-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@62a1ba9f, id: fabric-entity-events-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@55a69984, id: fabric-events-interaction-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@b62e281, id: fabric-game-rule-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@422a1665, id: fabric-item-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2db029fd, id: fabric-key-mapping-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4c3bef76, id: fabric-lifecycle-events-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@50d17a9a, id: fabric-loot-api-v3
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@425ac7db, id: fabric-menu-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6e89e1ac, id: fabric-message-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7d5ae354, id: fabric-mod-protocol-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@260443cf, id: fabric-model-loading-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@32743ccb, id: fabric-networking-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@13513fa8, id: fabric-object-builder-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@39bb2ed5, id: fabric-particles-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3da50816, id: fabric-permission-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2ea4f90d, id: fabric-recipe-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@34123f0e, id: fabric-registry-sync-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543f62df, id: fabric-renderer-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@41cf35f6, id: fabric-renderer-indigo
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@482ac053, id: fabric-rendering-fluids-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6de57c17, id: fabric-rendering-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4263d2ee, id: fabric-resource-conditions-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7a3b3fd1, id: fabric-resource-loader-v0
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@648d409d, id: fabric-resource-loader-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@224e9ddf, id: fabric-screen-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ee6cfda, id: fabric-serialization-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@5d80b260, id: fabric-sound-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@538788e5, id: fabric-tag-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@571472f, id: fabric-transfer-api-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@4da1c044, id: fabric-transitive-access-wideners-v1
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@156a6822, id: fabricloader
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@7ac51aca, id: lithium
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@75027282, id: optifabric_reforged
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@36e23f86, id: voxelsprout_account
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@700f6a00, id: voxelsprout_controls
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@22ce2d81, id: voxelsprout_edit
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@443edd38, id: voxelsprout_feedback
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@6307c436, id: voxelsprout_ghost
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@68d3fd3c, id: voxelsprout_onboarding
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@3b226782, id: voxelsprout_render
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@947bac3, id: voxelsprout_report
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@543ce9a9, id: voxelsprout_ui
+[20:53:00] [Render thread/WARN]: [OptiFine] Unknown resource pack type: net.fabricmc.fabric.impl.resource.pack.ModNioPackResources@2371c40f, id: wurst
+[20:53:00] [Render thread/INFO]: [OptiFine] Disable Forge light pipeline
+[20:53:01] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[20:53:01] [Download-2/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:354)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[20:53:27] [Worker-Main-6/INFO]: Loaded 1866 advancements
+[20:53:27] [Render thread/INFO]: Applied 0 biome modifications to 0 of 67 new biomes in 4.818 ms
+[20:53:27] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[20:53:27] [Server thread/INFO]: Generating keypair
+[20:53:31] [Server thread/INFO]: Loading 0 persistent chunks...
+[20:53:31] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[20:53:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[20:53:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[20:53:33] [Render thread/WARN]: Failed to find a usable hardware address from the network interfaces; using random bytes: a0:f5:e9:ee:af:c1:96:20
+[20:53:37] [Server thread/INFO]: Loading 49 chunks for player spawn...
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:37] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:38] [Server thread/INFO]: Preparing spawn area: 16%
+[20:53:38] [Server thread/INFO]: Preparing spawn area: 54%
+[20:53:38] [Server thread/INFO]: Time elapsed: 7645 ms
+[20:53:40] [Server thread/INFO]: FemboyLover69[local:E:55385eaa] logged in with entity id 94 at (-31.06730602556612, 66.26856169783042, 132.96300757564796)
+[20:53:40] [Server thread/INFO]: System chat: FemboyLover69 joined the game
+[20:53:41] [Server thread/INFO]: Changing view distance to 2, from 10
+[20:53:42] [Server thread/INFO]: Changing simulation distance to 5, from 0
+[20:53:42] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2982ms or 59 ticks behind
+[20:53:42] [Render thread/INFO]: Loaded 13 advancements
+[20:53:42] [Render thread/INFO]: VoxelSprout: save New World is sp:New World (the first save at this name)
+[20:53:43] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[20:53:43] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[20:53:44] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[20:53:44] [Render thread/INFO]: [STDOUT]: Brightness started at 0.5
+[20:53:45] [WurstUpdater/INFO]: [STDOUT]: [Updater] Current version: 7.57
+[20:53:45] [WurstUpdater/INFO]: [STDOUT]: [Updater] Latest version: 7.57
+[20:53:46] [Render thread/WARN]: Unable to play empty soundEvent: minecraft:entity.salmon.ambient
+[20:53:48] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[20:53:49] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 4 reached during a single frame. New capacity will be 16.
+[20:53:51] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[20:53:55] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[20:54:05] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 8984ms or 179 ticks behind
+[20:55:35] [Render thread/INFO]: [System] [CHAT] Closed the BuildPrint walkthrough. Click here or type /buildprint onboarding to open it again.
+[20:55:37] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[20:55:40] [Server thread/INFO]: Saving and pausing game...
+[20:55:40] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[20:55:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[20:55:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[20:59:58] [Render thread/INFO]: [System] [CHAT] Unknown or incomplete command. See below for error
+[20:59:58] [Render thread/INFO]: [System] [CHAT] building onboarding<--[HERE]
+[21:00:13] [Render thread/INFO]: [System] [CHAT] Unknown or incomplete command. See below for error
+[21:00:13] [Render thread/INFO]: [System] [CHAT] buildqrint<--[HERE]
+[21:00:25] [Render thread/INFO]: [System] [CHAT] Unknown or incomplete command. See below for error
+[21:00:25] [Render thread/INFO]: [System] [CHAT] buildqrint<--[HERE]
