@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build Kynarain's 26.x OptiFabric source as a pre3-targeted diagnostic 2.3.3 artifact."""
+"""Build the 26.x OptiFabric Reforged source with official OptiFine 26.3 HD U K3 support."""
 from pathlib import Path
-import re, subprocess, sys
+import re
+import subprocess
 
 root = Path("upstream-optifabric")
 subprocess.run([
@@ -9,35 +10,38 @@ subprocess.run([
     "https://github.com/Kynarain/OptiFabric-Reforged.git", str(root)
 ], check=True)
 
+# The current upstream 26.x support table already includes the official final K3
+# (not a pre-release). Fail closed if upstream changes the row unexpectedly.
 support = root / "src/main/java/kynarain/cn/optifabric/mod/OptifineSupport.java"
-text = support.read_text(encoding="utf-8")
-old = 'new Build("26.3", "HD_U_K3", "pre2", "preview_OptiFine_26.3_HD_U_K3_pre2.jar", NOTE_NO_SHADERS)'
-new = 'new Build("26.3", "HD_U_K3", "pre3", "preview_OptiFine_26.3_HD_U_K3_pre3.jar", NOTE_NO_SHADERS)'
-if text.count(old) != 1:
-    raise SystemExit("Could not find exactly one upstream 26.3 K3 pre2 support row; refusing an unsafe edit.")
-support.write_text(text.replace(old, new), encoding="utf-8")
+support_text = support.read_text(encoding="utf-8")
+expected = 'new Build("26.3", "HD_U_K3", "", "OptiFine_26.3_HD_U_K3.jar", null)'
+if support_text.count(expected) != 1:
+    raise SystemExit("Upstream does not contain the exact official Minecraft 26.3 full-release K3 support row.")
 
+# Give this custom artifact its own version without downgrading the current
+# upstream 2.3.9 baseline.
 props = root / "gradle.properties"
 ptext = props.read_text(encoding="utf-8")
-ptext, count = re.subn(r"(?m)^mod_version_base=2\.3\.1$", "mod_version_base=2.3.3", ptext)
+ptext, count = re.subn(r"(?m)^mod_version_base=2\.3\.9$", "mod_version_base=2.3.10", ptext)
 if count != 1:
-    raise SystemExit("Could not bump exactly one mod_version_base 2.3.1 row.")
+    raise SystemExit("Could not bump exactly one upstream mod_version_base 2.3.9 row.")
 props.write_text(ptext, encoding="utf-8")
 
-notes = root / "PRE3_BUILD_NOTES.txt"
-notes.write_text(
-    "OptiFabric Reforged 2.3.3+mc26.3 - K3 pre3 diagnostic build\n"
-    "Based on upstream Kynarain/OptiFabric-Reforged branch 26.x.\n"
-    "Changes: support-table recommendation updated from K3 pre2 to K3 pre3; "
-    "mod version bumped to 2.3.3.\n"
-    "The existing 26.3 bytecode patcher and LevelExtractor fixes are retained unchanged.\n"
-    "CI compile/archive checks do not prove the mod launches in Zalith on Android. "
-    "A real launch with the target mod set is still required.\n",
+(root / "FULL_K3_BUILD_NOTES.txt").write_text(
+    "OptiFabric Reforged 2.3.10+mc26.3 - OptiFine 26.3 HD U K3 full release\n"
+    "Based on Kynarain/OptiFabric-Reforged branch 26.x.\n"
+    "The upstream 26.x OptiFine support table explicitly targets the official final "
+    "OptiFine_26.3_HD_U_K3.jar (empty preview patch), not a pre-release.\n"
+    "This build preserves upstream compatibility code and changes only the mod version "
+    "to distinguish this artifact.\n"
+    "CI compilation and archive verification do not prove runtime compatibility in Zalith; "
+    "a real launch with the user's Android mod set is still required.\n",
     encoding="utf-8"
 )
 subprocess.run(["chmod", "+x", "gradlew"], cwd=root, check=True)
 subprocess.run(["./gradlew", "clean", "build", "--no-daemon", "--console=plain"], cwd=root, check=True)
-jar = root / "build/libs/OptiFabric-Reforged-2.3.3+mc26.3.jar"
+
+jar = root / "build/libs/OptiFabric-Reforged-2.3.10+mc26.3.jar"
 if not jar.exists() or jar.stat().st_size < 50000:
     raise SystemExit(f"Expected a real mod JAR, got: {jar}")
 print(f"Built {jar} ({jar.stat().st_size} bytes)")
