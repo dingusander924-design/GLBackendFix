@@ -1,0 +1,22 @@
+name: Decode uploaded Zalith crash logs
+on:
+  push:
+    paths:
+      - '*.gz'
+      - '.github/scripts/decode_zalith_logs.py'
+      - '.github/workflows/decode-zalith-logs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode gzip logs and extract exception context
+        run: python3 .github/scripts/decode_zalith_logs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Decoded-Zalith-Crash-Logs
+          path: decoded-zalith-log-report.txt
+          if-no-files-found: error
