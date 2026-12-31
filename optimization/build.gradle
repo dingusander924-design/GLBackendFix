@@ -22,6 +22,7 @@ dependencies {
 
 loom {
     mixin {
+        useLegacyMixinAp = true
         defaultRefmapName = "optimization-refmap.json"
     }
 }
