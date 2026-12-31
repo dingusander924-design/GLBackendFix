@@ -18,7 +18,7 @@ public abstract class ParticleManagerMixin {
                                                       CallbackInfo ci) {
         var type = parameters.getType();
         boolean potionEffect = type == ParticleTypes.ENTITY_EFFECT
-                || type == ParticleTypes.AMBIENT_ENTITY_EFFECT;
+                || type == ParticleTypes.INSTANT_EFFECT;
         if (!OptimizationMod.shouldRenderParticle(potionEffect)) ci.cancel();
     }
 }
