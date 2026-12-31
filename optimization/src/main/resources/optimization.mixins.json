@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.dingusander.optimization.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemEntityRenderStateMixin",
+    "ItemEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
