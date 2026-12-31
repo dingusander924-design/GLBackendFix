@@ -33,6 +33,7 @@ public final class OptimizationMod implements ClientModInitializer {
     private static double[] heapDistances = new double[64];
     private static int selectedCount;
     private static boolean snapshotReady;
+    private static volatile boolean itemLimitActive;
     private static boolean itemOptimizationEnabled = true;
     private static boolean particleCullingEnabled = true;
     private static boolean keepPotionParticles = true;
@@ -56,7 +57,7 @@ public final class OptimizationMod implements ClientModInitializer {
     }
 
     public static boolean shouldRender(ItemEntityRenderStateAccess state, double squaredDistanceToCamera) {
-        if (!itemOptimizationEnabled) return true;
+        if (!itemOptimizationEnabled || !itemLimitActive) return true;
         if (squaredDistanceToCamera > renderDistance * renderDistance) return false;
         if (maxRenderedItems <= 0 || !snapshotReady) return true;
         int id = state.optimization$getEntityId();
@@ -74,12 +75,14 @@ public final class OptimizationMod implements ClientModInitializer {
         if (client.world == null || client.player == null) {
             selectedItemIds = new int[0];
             snapshotReady = false;
+            itemLimitActive = false;
             refreshDelay = 0;
             return;
         }
         if (!itemOptimizationEnabled || maxRenderedItems <= 0) {
             selectedItemIds = new int[0];
             snapshotReady = true;
+            itemLimitActive = false;
             return;
         }
         if (refreshDelay-- > 0) return;
@@ -90,15 +93,15 @@ public final class OptimizationMod implements ClientModInitializer {
         List<ItemEntity> items = client.world.getEntitiesByType(
                 EntityType.ITEM, scanBox, item -> item.isAlive() && !item.getStack().isEmpty());
 
-        // Keep only the nearest K items with a bounded max-heap. This avoids sorting every
-        // item entity in a dense farm (O(N log K), rather than O(N log N)). Filter against
-        // the spherical render radius before touching the heap; the expanded AABB includes
-        // corner entities that are outside the actual render radius.
+        // Avoid any per-item render filtering in ordinary scenes. Only activate the
+        // cap when more than the configured budget of live items are actually in range.
         double maxDistanceSquared = renderDistance * renderDistance;
         selectedCount = 0;
+        int inRangeCount = 0;
         for (ItemEntity item : items) {
             double distance = item.squaredDistanceTo(player);
             if (distance > maxDistanceSquared) continue;
+            inRangeCount++;
             if (selectedCount < maxRenderedItems) {
                 heapIds[selectedCount] = item.getId();
                 heapDistances[selectedCount] = distance;
@@ -109,9 +112,14 @@ public final class OptimizationMod implements ClientModInitializer {
                 siftDown(0);
             }
         }
-        int[] snapshot = Arrays.copyOf(heapIds, selectedCount);
-        Arrays.sort(snapshot);
-        selectedItemIds = snapshot;
+        itemLimitActive = inRangeCount > maxRenderedItems;
+        if (itemLimitActive) {
+            int[] snapshot = Arrays.copyOf(heapIds, selectedCount);
+            Arrays.sort(snapshot);
+            selectedItemIds = snapshot;
+        } else {
+            selectedItemIds = new int[0];
+        }
         snapshotReady = true;
     }
 
