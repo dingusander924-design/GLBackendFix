@@ -1,6 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
+  "refmap": "optimization-refmap.json",
   "package": "dev.dingusander.optimization.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
