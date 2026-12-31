@@ -38,7 +38,7 @@ public final class OptimizationMod implements ClientModInitializer {
     private static boolean keepPotionParticles = true;
     private static int maxRenderedItems = 48;
     private static double renderDistance = 64.0;
-    private static double scanDistance = 96.0;
+    private static double scanDistance = 64.0;
     private static int refreshDelay;
 
     @Override
@@ -169,7 +169,7 @@ public final class OptimizationMod implements ClientModInitializer {
         properties.setProperty("enable-item-entity-optimization", "true");
         properties.setProperty("max-rendered-item-entities", "48");
         properties.setProperty("item-entity-render-distance", "64");
-        properties.setProperty("item-entity-scan-distance", "96");
+        properties.setProperty("item-entity-scan-distance", "64");
         properties.setProperty("disable-non-potion-particles", "true");
         properties.setProperty("keep-potion-effect-particles", "true");
         try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
