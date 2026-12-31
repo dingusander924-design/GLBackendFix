@@ -61,10 +61,9 @@ public final class OptimizationMod implements ClientModInitializer {
         if (maxRenderedItems <= 0 || !snapshotReady) return true;
         int id = state.optimization$getEntityId();
         int[] snapshot = selectedItemIds;
-        for (int selected : snapshot) {
-            if (selected == id) return true;
-        }
-        return false;
+        // The snapshot is sorted when published, so each rendered item uses O(log K)
+        // membership checks instead of scanning the entire selected-item budget.
+        return Arrays.binarySearch(snapshot, id) >= 0;
     }
 
     public static boolean shouldRenderParticle(boolean isPotionEffectParticle) {
@@ -110,7 +109,9 @@ public final class OptimizationMod implements ClientModInitializer {
                 siftDown(0);
             }
         }
-        selectedItemIds = Arrays.copyOf(heapIds, selectedCount);
+        int[] snapshot = Arrays.copyOf(heapIds, selectedCount);
+        Arrays.sort(snapshot);
+        selectedItemIds = snapshot;
         snapshotReady = true;
     }
 
