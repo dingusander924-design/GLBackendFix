@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "optimization_mod",
+  "version": "${version}",
+  "name": "Optimization Mod",
+  "description": "Client-side performance optimizations for dense item-entity areas and large redstone builds on multiplayer servers. Does not alter server-side redstone or item simulation.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.dingusander.optimization.OptimizationMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
