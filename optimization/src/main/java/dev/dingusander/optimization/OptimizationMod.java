@@ -36,6 +36,7 @@ public final class OptimizationMod implements ClientModInitializer {
     private static int maxRenderedItems = 250;
     private static double renderDistance = 128.0;
     private static double scanDistance = 160.0;
+    private static int refreshDelay;
 
     @Override
     public void onInitializeClient() {
@@ -68,6 +69,7 @@ public final class OptimizationMod implements ClientModInitializer {
         if (client.world == null || client.player == null) {
             selectedItemIds = Set.of();
             snapshotReady = false;
+            refreshDelay = 0;
             return;
         }
 
@@ -76,6 +78,11 @@ public final class OptimizationMod implements ClientModInitializer {
             snapshotReady = true;
             return;
         }
+
+        if (refreshDelay-- > 0) {
+            return;
+        }
+        refreshDelay = 4;
 
         PlayerEntity player = client.player;
         Box scanBox = player.getBoundingBox().expand(scanDistance);
