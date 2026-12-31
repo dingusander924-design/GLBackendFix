@@ -6,8 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ItemEntityRenderStateMixin",
-    "ItemEntityRendererMixin",
-    "ParticleManagerMixin"
+    "ItemEntityRendererMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
