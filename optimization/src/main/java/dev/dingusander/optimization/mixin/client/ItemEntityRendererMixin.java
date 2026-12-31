@@ -3,7 +3,7 @@ package dev.dingusander.optimization.mixin.client;
 import dev.dingusander.optimization.OptimizationMod;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.ItemEntityRenderer;
-import net.minecraft.client.render.entity.state.CameraRenderState;
+import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.render.entity.state.ItemEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.ItemEntity;
