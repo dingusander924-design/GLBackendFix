@@ -1,12 +1,16 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '${loom_version}'
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
 }
 
 version = project.mod_version
 group = project.maven_group
-base { archivesName = project.archives_base_name }
+base {
+    archivesName = project.archives_base_name
+}
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -21,15 +25,19 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 25
-    options.encoding = 'UTF-8'
+    options.encoding = "UTF-8"
 }
 
 processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
 }
 
 jar {
-    archiveFileName = 'optimization mod.jar'
-    from('LICENSE') { rename { "${it}_optimization-mod" } }
+    archiveFileName = "optimization mod.jar"
+    from("LICENSE") {
+        rename { "${it}_optimization-mod" }
+    }
 }
