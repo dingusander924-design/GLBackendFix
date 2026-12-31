@@ -1,6 +1,7 @@
 package dev.dingusander.optimization.mixin.client;
 
 import dev.dingusander.optimization.OptimizationMod;
+import dev.dingusander.optimization.accessor.ItemEntityRenderStateAccess;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.ItemEntityRenderer;
 import net.minecraft.client.render.state.CameraRenderState;
