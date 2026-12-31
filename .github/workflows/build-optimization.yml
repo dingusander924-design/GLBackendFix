@@ -1,0 +1,65 @@
+name: Build Optimization Mod
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'optimization/**'
+      - '.github/workflows/build-optimization.yml'
+  pull_request:
+    paths:
+      - 'optimization/**'
+      - '.github/workflows/build-optimization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle 9.8.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.0'
+
+      - name: Build Optimization Mod
+        run: gradle --no-daemon -p optimization clean build
+
+      - name: Verify JAR metadata and artifact name
+        run: |
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          jar = Path("optimization/build/libs/optimization mod.jar")
+          if not jar.is_file():
+              raise SystemExit(f"Missing artifact: {jar}")
+          with zipfile.ZipFile(jar) as archive:
+              metadata = json.loads(archive.read("fabric.mod.json"))
+              if metadata.get("id") != "optimization_mod":
+                  raise SystemExit("Incorrect mod id")
+              if metadata.get("environment") != "client":
+                  raise SystemExit("Expected a client-only mod")
+              if "dev/dingusander/optimization/OptimizationMod.class" not in archive.namelist():
+                  raise SystemExit("Client initializer missing")
+          print(f"Verified {jar} ({jar.stat().st_size} bytes)")
+          PY
+
+      - name: Upload optimization mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimization-mod
+          path: optimization/build/libs/optimization mod.jar
+          if-no-files-found: error
