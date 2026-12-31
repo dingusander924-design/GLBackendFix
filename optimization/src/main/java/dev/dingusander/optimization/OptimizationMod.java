@@ -92,10 +92,14 @@ public final class OptimizationMod implements ClientModInitializer {
                 EntityType.ITEM, scanBox, item -> item.isAlive() && !item.getStack().isEmpty());
 
         // Keep only the nearest K items with a bounded max-heap. This avoids sorting every
-        // item entity in a dense farm (O(N log K), rather than O(N log N)).
+        // item entity in a dense farm (O(N log K), rather than O(N log N)). Filter against
+        // the spherical render radius before touching the heap; the expanded AABB includes
+        // corner entities that are outside the actual render radius.
+        double maxDistanceSquared = renderDistance * renderDistance;
         selectedCount = 0;
         for (ItemEntity item : items) {
             double distance = item.squaredDistanceTo(player);
+            if (distance > maxDistanceSquared) continue;
             if (selectedCount < maxRenderedItems) {
                 heapIds[selectedCount] = item.getId();
                 heapDistances[selectedCount] = distance;
@@ -161,7 +165,7 @@ public final class OptimizationMod implements ClientModInitializer {
                 properties.getProperty("keep-potion-effect-particles", "true"));
         maxRenderedItems = clamp(parseInt(properties, "max-rendered-item-entities", 48), 0, 2048);
         renderDistance = clamp(parseDouble(properties, "item-entity-render-distance", 64.0), 8.0, 256.0);
-        scanDistance = clamp(parseDouble(properties, "item-entity-scan-distance", 96.0), renderDistance, 256.0);
+        scanDistance = clamp(parseDouble(properties, "item-entity-scan-distance", 64.0), renderDistance, 256.0);
     }
 
     private static void saveDefaultConfig() {
