@@ -19,6 +19,10 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+mixin {
+    defaultRefmapName = "optimization-refmap.json"
+}
+
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
@@ -38,8 +42,12 @@ processResources {
 }
 
 jar {
-    archiveFileName = "optimization mod.jar"
+    archiveFileName = "optimization mod-dev.jar"
     from("LICENSE") {
         rename { "${it}_optimization-mod" }
     }
+}
+
+tasks.named("remapJar") {
+    archiveFileName = "optimization mod.jar"
 }
