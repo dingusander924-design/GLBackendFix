@@ -6,10 +6,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Safe client-only optimization bootstrap. The mod deliberately does not
- * change server-authoritative redstone, hopper, pickup, despawn, or item merge
- * behavior: those systems run on Donut SMP's servers and cannot be accelerated
- * by a client mod. The standalone build is kept separate from GLBackendFix.
+ * Client-only bootstrap for the Donut SMP performance companion.
+ *
+ * Server-authoritative simulation (redstone, hopper transfers, item merging,
+ * mob AI, and farm throughput) is deliberately left untouched. The client
+ * cannot accelerate those systems without server-side support or desyncing.
+ * Rendering optimizations must preserve vanilla-visible output.
  */
 public final class OptimizationMod implements ClientModInitializer {
     public static final String MOD_ID = "optimization_mod";
@@ -17,10 +19,17 @@ public final class OptimizationMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Optimization Mod {} initialized (Minecraft 26.3, client-only)",
-                FabricLoader.getInstance().getModContainer(MOD_ID)
-                        .map(container -> container.getMetadata().getVersion().getFriendlyString())
-                        .orElse("unknown"));
-        LOGGER.info("GLBackendFix remains a separate required companion for the custom GL backend.");
+        FabricLoader loader = FabricLoader.getInstance();
+        String version = loader.getModContainer(MOD_ID)
+                .map(container -> container.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
+
+        LOGGER.info("Optimization Mod {} initialized for Minecraft 26.3.", version);
+        if (loader.isModLoaded("glbackendfix")) {
+            LOGGER.info("GLBackendFix detected; graphics backend compatibility companion is active.");
+        } else {
+            LOGGER.warn("GLBackendFix was not detected. Install GLBackendFix-2.0.0.jar alongside this mod.");
+        }
+        LOGGER.info("Vanilla menus and visual settings are unchanged.");
     }
 }
