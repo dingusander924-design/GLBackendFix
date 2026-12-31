@@ -3,14 +3,21 @@
   "id": "optimization_mod",
   "version": "${version}",
   "name": "Optimization Mod",
-  "description": "Client-side performance optimizations for dense item-entity areas and large redstone builds on multiplayer servers. Does not alter server-side redstone or item simulation.",
+  "description": "Client-side performance tools for dense item-drop areas and large farms. Optimizes rendering only; server simulation remains authoritative.",
   "environment": "client",
   "entrypoints": {
     "client": ["dev.dingusander.optimization.OptimizationMod"]
   },
+  "mixins": [
+    {
+      "config": "optimization.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
-    "fabricloader": ">=0.20.1",
-    "minecraft": "26.3",
-    "java": ">=25"
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.7"
   }
 }
