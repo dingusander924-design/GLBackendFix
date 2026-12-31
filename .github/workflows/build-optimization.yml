@@ -56,6 +56,7 @@ jobs:
                   "dev/dingusander/optimization/OptimizationMod.class",
                   "dev/dingusander/optimization/mixin/client/ItemEntityRendererMixin.class",
                   "dev/dingusander/optimization/mixin/client/ItemEntityRenderStateMixin.class",
+                  "dev/dingusander/optimization/mixin/client/ParticleManagerMixin.class",
                   "optimization.mixins.json",
               ]
               missing = [name for name in expected if name not in archive.namelist()]
