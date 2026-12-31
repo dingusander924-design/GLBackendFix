@@ -16,7 +16,7 @@ A client-side Fabric optimization mod for Minecraft 1.21.11, designed with low-m
 The generated `config/optimization-mod.properties` uses:
 - 48 rendered dropped-item entities maximum
 - 64-block item render distance
-- 96-block item selection scan radius
+- 64-block item selection scan radius
 - 20-tick item selection refresh
 - Non-potion particles disabled; potion-effect particles preserved
 
