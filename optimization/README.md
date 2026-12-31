@@ -1,19 +1,20 @@
 # Optimization Mod
 
-Standalone Fabric client mod project for Minecraft 26.3 / Fabric Loader 0.20.1 / Java 25.
+Standalone Fabric client mod for Minecraft 26.3, Fabric Loader 0.20.1, and Java 25.
 
-## Important multiplayer boundary
+## Compatibility
 
-Donut SMP runs the authoritative game simulation on its servers. A client-only JAR cannot make server-side redstone clocks, hopper transfers, item merging, mob AI, or farm throughput execute faster. Attempting to fake or skip those updates locally would desynchronize the client or break farm behavior. This project therefore keeps server-authoritative mechanics untouched and is designed as a client performance companion.
+Install `optimization mod.jar` alongside `GLBackendFix-2.0.0.jar`. GLBackendFix corrects the OpenGL backend function lookup; it is a separate companion and is not replaced by this mod.
 
-## GL backend
+## Visual and multiplayer guarantees
 
-Keep `GLBackendFix-2.0.0.jar` installed alongside `optimization mod.jar`. GLBackendFix handles the graphics-backend procedure lookup; this mod is not a replacement for it.
+- No custom menus, HUD, textures, shaders, or visual settings are added or changed.
+- No client-side changes are made to item pickup, item merging, hopper transfers, redstone timing, mob AI, or other server-authoritative mechanics.
+- Donut SMP owns the authoritative simulation. A client JAR cannot make a giant redstone farm transfer items or run redstone faster on the server. Trying to skip or fake those updates would cause desynchronization and incorrect farm behavior.
+- Any future rendering optimization must preserve the same visible result and be verified against dense item-entity and block-entity scenes before being enabled.
 
 ## Build
 
-GitHub Actions builds with Java 25 and Gradle 9.8.0. The output artifact is named `optimization mod.jar`.
+The GitHub Actions workflow `.github/workflows/build-optimization.yml` builds with Java 25 and Gradle 9.8.0. It verifies the Fabric metadata and uploads the file as an Actions artifact. The JAR inside the artifact is named exactly `optimization mod.jar`.
 
-## Current scope
-
-This first build establishes the isolated 26.3 client mod and reproducible artifact pipeline. No unsupported mixins or server-side behavior changes are included. Runtime profiling on the target launcher is required before adding targeted item-entity or block-entity render patches.
+Run the workflow from the repository's Actions tab using **Build Optimization Mod → Run workflow**.
