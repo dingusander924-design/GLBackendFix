@@ -1,5 +1,7 @@
 package dev.dingusander.optimization.mixin.client;
 
+import dev.dingusander.optimization.accessor.ItemEntityRenderStateAccess;
+
 import net.minecraft.client.render.entity.state.ItemEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
