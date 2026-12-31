@@ -1,20 +1,31 @@
 # Optimization Mod
 
-Standalone Fabric client mod for Minecraft 26.3, Fabric Loader 0.20.1, and Java 25.
+Client-side Fabric performance mod for **Minecraft 1.21.11**, Fabric Loader 0.18.4, and Java 21.
 
-## Compatibility
+## What it optimizes
 
-Install `optimization mod.jar` alongside `GLBackendFix-2.0.0.jar`. GLBackendFix corrects the OpenGL backend function lookup; it is a separate companion and is not replaced by this mod.
+- **Dense item-drop areas:** scans loaded item entities once per client tick, prioritizes the nearest drops, and limits how many item models are submitted for rendering.
+- **Item render distance:** skips item models beyond a configurable distance.
+- **Low overhead:** selection is calculated once per tick; the render hook uses a cached ID set instead of repeatedly searching the world.
+- **Multiplayer-safe:** all changes are client-side rendering only. Item entities still exist, can still be picked up, and are still processed by the server.
 
-## Visual and multiplayer guarantees
+## Important limits
 
-- No custom menus, HUD, textures, shaders, or visual settings are added or changed.
-- No client-side changes are made to item pickup, item merging, hopper transfers, redstone timing, mob AI, or other server-authoritative mechanics.
-- Donut SMP owns the authoritative simulation. A client JAR cannot make a giant redstone farm transfer items or run redstone faster on the server. Trying to skip or fake those updates would cause desynchronization and incorrect farm behavior.
-- Any future rendering optimization must preserve the same visible result and be verified against dense item-entity and block-entity scenes before being enabled.
+This mod cannot make Donut SMP run redstone clocks, hoppers, item merging, farms, or other server-authoritative simulation faster. Those systems run on the server. The mod reduces the client cost of displaying dense item drops; it does not alter farm mechanics or fake server updates.
+
+Culling means some distant or excess item drops are not drawn. They remain present and functional in the world. Set `max-rendered-item-entities=0` to render every loaded item entity, or raise the limit if you want more drops visible.
+
+## Configuration
+
+The file `config/optimization-mod.properties` is created on first launch:
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `enable-item-entity-optimization` | `true` | Master switch |
+| `max-rendered-item-entities` | `250` | Maximum nearest item entities rendered; `0` disables the count cap |
+| `item-entity-render-distance` | `128` | Maximum item render distance in blocks |
+| `item-entity-scan-distance` | `160` | Radius used to find and prioritize item entities |
 
 ## Build
 
-The GitHub Actions workflow `.github/workflows/build-optimization.yml` builds with Java 25 and Gradle 9.8.0. It verifies the Fabric metadata and uploads the file as an Actions artifact. The JAR inside the artifact is named exactly `optimization mod.jar`.
-
-Run the workflow from the repository's Actions tab using **Build Optimization Mod → Run workflow**.
+GitHub Actions builds and verifies **`optimization mod.jar`**. Open the repository's Actions tab and run **Build Optimization Mod** if you want to trigger it manually.
