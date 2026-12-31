@@ -17,11 +17,9 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Comparator;
-import java.util.HashSet;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
-import java.util.Set;
 
 public final class OptimizationMod implements ClientModInitializer {
     public static final String MOD_ID = "optimization_mod";
@@ -29,33 +27,44 @@ public final class OptimizationMod implements ClientModInitializer {
     private static final Path CONFIG_PATH =
             FabricLoader.getInstance().getConfigDir().resolve("optimization-mod.properties");
 
-    private static volatile Set<Integer> selectedItemIds = Set.of();
-    private static volatile boolean snapshotReady;
+    // The render thread only reads the published snapshot. Scratch storage is reused on client ticks.
+    private static volatile int[] selectedItemIds = new int[0];
+    private static int[] heapIds = new int[64];
+    private static double[] heapDistances = new double[64];
+    private static int selectedCount;
+    private static boolean snapshotReady;
     private static boolean itemOptimizationEnabled = true;
     private static boolean particleCullingEnabled = true;
     private static boolean keepPotionParticles = true;
-    private static int maxRenderedItems = 100;
-    private static double renderDistance = 96.0;
-    private static double scanDistance = 256.0;
+    private static int maxRenderedItems = 48;
+    private static double renderDistance = 64.0;
+    private static double scanDistance = 96.0;
     private static int refreshDelay;
 
     @Override
     public void onInitializeClient() {
         loadConfig();
+        heapIds = new int[Math.max(1, maxRenderedItems)];
+        heapDistances = new double[Math.max(1, maxRenderedItems)];
         ClientTickEvents.END_CLIENT_TICK.register(OptimizationMod::refreshItemSelection);
         LOGGER.info("Optimization Mod initialized for Minecraft 1.21.11.");
-        LOGGER.info("Item culling: {}, limit={}, render distance={}, scan radius={}.",
-                itemOptimizationEnabled, maxRenderedItems, renderDistance, scanDistance);
+        LOGGER.info("Item render budget={}, render distance={}, scan radius={}, refresh=20 ticks.",
+                maxRenderedItems, renderDistance, scanDistance);
         LOGGER.info("Non-potion particle culling: {}; potion particles preserved: {}.",
                 particleCullingEnabled, keepPotionParticles);
-        LOGGER.info("Client rendering only: server-side entity ticking, redstone, hoppers and farm throughput are unchanged.");
+        LOGGER.info("Client-side only: server simulation and authoritative entity ticks are unchanged.");
     }
 
     public static boolean shouldRender(ItemEntityRenderStateAccess state, double squaredDistanceToCamera) {
         if (!itemOptimizationEnabled) return true;
         if (squaredDistanceToCamera > renderDistance * renderDistance) return false;
         if (maxRenderedItems <= 0 || !snapshotReady) return true;
-        return selectedItemIds.contains(state.optimization$getEntityId());
+        int id = state.optimization$getEntityId();
+        int[] snapshot = selectedItemIds;
+        for (int selected : snapshot) {
+            if (selected == id) return true;
+        }
+        return false;
     }
 
     public static boolean shouldRenderParticle(boolean isPotionEffectParticle) {
@@ -64,30 +73,73 @@ public final class OptimizationMod implements ClientModInitializer {
 
     private static void refreshItemSelection(MinecraftClient client) {
         if (client.world == null || client.player == null) {
-            selectedItemIds = Set.of();
+            selectedItemIds = new int[0];
             snapshotReady = false;
             refreshDelay = 0;
             return;
         }
         if (!itemOptimizationEnabled || maxRenderedItems <= 0) {
-            selectedItemIds = Set.of();
+            selectedItemIds = new int[0];
             snapshotReady = true;
             return;
         }
         if (refreshDelay-- > 0) return;
-        refreshDelay = 9;
+        refreshDelay = 19;
 
         PlayerEntity player = client.player;
         Box scanBox = player.getBoundingBox().expand(scanDistance);
         List<ItemEntity> items = client.world.getEntitiesByType(
                 EntityType.ITEM, scanBox, item -> item.isAlive() && !item.getStack().isEmpty());
-        items.sort(Comparator.comparingDouble(item -> item.squaredDistanceTo(player)));
 
-        int keep = Math.min(maxRenderedItems, items.size());
-        Set<Integer> next = new HashSet<>(keep);
-        for (int i = 0; i < keep; i++) next.add(items.get(i).getId());
-        selectedItemIds = Set.copyOf(next);
+        // Keep only the nearest K items with a bounded max-heap. This avoids sorting every
+        // item entity in a dense farm (O(N log K), rather than O(N log N)).
+        selectedCount = 0;
+        for (ItemEntity item : items) {
+            double distance = item.squaredDistanceTo(player);
+            if (selectedCount < maxRenderedItems) {
+                heapIds[selectedCount] = item.getId();
+                heapDistances[selectedCount] = distance;
+                siftUp(selectedCount++);
+            } else if (distance < heapDistances[0]) {
+                heapIds[0] = item.getId();
+                heapDistances[0] = distance;
+                siftDown(0);
+            }
+        }
+        selectedItemIds = Arrays.copyOf(heapIds, selectedCount);
         snapshotReady = true;
+    }
+
+    // Max-heap: root is the farthest currently selected item.
+    private static void siftUp(int index) {
+        while (index > 0) {
+            int parent = (index - 1) >>> 1;
+            if (heapDistances[parent] >= heapDistances[index]) return;
+            swap(parent, index);
+            index = parent;
+        }
+    }
+
+    private static void siftDown(int index) {
+        int size = selectedCount;
+        while (true) {
+            int left = index * 2 + 1;
+            if (left >= size) return;
+            int right = left + 1;
+            int farthest = right < size && heapDistances[right] > heapDistances[left] ? right : left;
+            if (heapDistances[index] >= heapDistances[farthest]) return;
+            swap(index, farthest);
+            index = farthest;
+        }
+    }
+
+    private static void swap(int a, int b) {
+        double distance = heapDistances[a];
+        heapDistances[a] = heapDistances[b];
+        heapDistances[b] = distance;
+        int id = heapIds[a];
+        heapIds[a] = heapIds[b];
+        heapIds[b] = id;
     }
 
     private static void loadConfig() {
@@ -107,21 +159,21 @@ public final class OptimizationMod implements ClientModInitializer {
                 properties.getProperty("disable-non-potion-particles", "true"));
         keepPotionParticles = Boolean.parseBoolean(
                 properties.getProperty("keep-potion-effect-particles", "true"));
-        maxRenderedItems = clamp(parseInt(properties, "max-rendered-item-entities", 100), 0, 10000);
-        renderDistance = clamp(parseDouble(properties, "item-entity-render-distance", 96.0), 8.0, 512.0);
-        scanDistance = clamp(parseDouble(properties, "item-entity-scan-distance", 256.0), renderDistance, 512.0);
+        maxRenderedItems = clamp(parseInt(properties, "max-rendered-item-entities", 48), 0, 2048);
+        renderDistance = clamp(parseDouble(properties, "item-entity-render-distance", 64.0), 8.0, 256.0);
+        scanDistance = clamp(parseDouble(properties, "item-entity-scan-distance", 96.0), renderDistance, 256.0);
     }
 
     private static void saveDefaultConfig() {
         Properties properties = new Properties();
         properties.setProperty("enable-item-entity-optimization", "true");
-        properties.setProperty("max-rendered-item-entities", "100");
-        properties.setProperty("item-entity-render-distance", "96");
-        properties.setProperty("item-entity-scan-distance", "256");
+        properties.setProperty("max-rendered-item-entities", "48");
+        properties.setProperty("item-entity-render-distance", "64");
+        properties.setProperty("item-entity-scan-distance", "96");
         properties.setProperty("disable-non-potion-particles", "true");
         properties.setProperty("keep-potion-effect-particles", "true");
         try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
-            properties.store(writer, "Optimization Mod - aggressive client rendering controls");
+            properties.store(writer, "Optimization Mod - aggressive low-memory client defaults");
         } catch (IOException exception) {
             LOGGER.error("Could not create optimization config.", exception);
         }
