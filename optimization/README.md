@@ -10,6 +10,10 @@ Aggressive client-side rendering optimization for Minecraft **1.21.11**, Fabric 
 - Preserves the two standard entity potion-effect particle types (ambient and regular), when enabled.
 - All controls are configurable in `config/optimization-mod.properties`.
 
+## Rendering scope
+
+The mod deliberately avoids changing block models, textures, lighting, animations, entity appearance, or world geometry. It reduces work by culling excess distant dropped-item models and skipping non-potion particle creation. No new menus or keybinds are added; configuration remains a plain properties file.
+
 ## Important limits
 
 This is client-side rendering culling. It does not remove entities from the world, stop their server-side ticking, accelerate item merging, hoppers, redstone, or increase the farm's server-authoritative production rate. It cannot guarantee that a server or client will never crash. The particle filter also intentionally suppresses all non-potion particles, which removes visual feedback such as block breaking, explosions, smoke, and dispenser/crafter effects.
